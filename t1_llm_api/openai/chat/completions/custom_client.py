@@ -16,6 +16,17 @@ class CustomOpenAIClient(BaseOpenAIClient):
     how to interact with the API directly.
     """
 
+    def _headers(self) -> dict[str, str]:
+        return {
+            "Authorization": self._api_key,
+            "Content-Type": "application/json",
+        }
+
+    def _build_messages(self, messages: list[Message]) -> list[dict]:
+        history = [Message(role=Role.SYSTEM, content=self._system_prompt).to_dict()]
+        history.extend(message.to_dict() for message in messages)
+        return history
+
     def response(self, messages: list[Message], **kwargs) -> Message:
         """
         Get a synchronous response using raw HTTP POST request.
@@ -35,15 +46,24 @@ class CustomOpenAIClient(BaseOpenAIClient):
             The system prompt is automatically prepended to the messages.
             The response is printed to stdout before being returned.
         """
-        #TODO:
-        # https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create
-        # - Prepare headers with authorization and content type
-        # - Prepare message history with System prompt
-        # - Execute post request to AI API (use `requests`)
-        # - Parse response
-        # - Print response to console
-        # - Return ASSISTANT message
-        raise NotImplementedError
+        response = requests.post(
+            url=self._endpoint,
+            headers=self._headers(),
+            json={
+                "model": self._model_name,
+                "messages": self._build_messages(messages),
+            },
+        )
+        if response.status_code != 200:
+            raise Exception(f"HTTP {response.status_code}: {response.text}")
+
+        choices = response.json().get("choices", [])
+        if not choices:
+            raise ValueError("No Choice has been present in the response")
+
+        content = choices[0].get("message", {}).get("content") or ""
+        print(content)
+        return Message(role=Role.ASSISTANT, content=content)
 
     async def stream_response(self, messages: list[Message], **kwargs) -> Message:
         """
@@ -64,13 +84,38 @@ class CustomOpenAIClient(BaseOpenAIClient):
             Each token is printed to stdout as it arrives.
             Uses Server-Sent Events (SSE) format where each line starts with "data: ".
         """
-        #TODO:
-        # https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create (Streaming tab)
-        # - Prepare headers with authorization and content type
-        # - Prepare message history with System prompt
-        # - Execute post request to AI API (use `aihttp`)
-        # - Handle stream with chunks
-        # - Parse response
-        # - Print chunks to console
-        # - Return ASSISTANT message
-        raise NotImplementedError
+        parts: list[str] = []
+        async with aiohttp.ClientSession() as session:
+            async with session.post(
+                url=self._endpoint,
+                headers=self._headers(),
+                json={
+                    "model": self._model_name,
+                    "messages": self._build_messages(messages),
+                    "stream": True,
+                },
+            ) as response:
+                if response.status != 200:
+                    raise Exception(f"HTTP {response.status}: {await response.text()}")
+
+                async for raw_line in response.content:
+                    line = raw_line.decode("utf-8").strip()
+                    if not line.startswith("data: "):
+                        continue
+
+                    data = line[len("data: "):]
+                    if data == "[DONE]":
+                        break
+
+                    chunk = json.loads(data)
+                    choices = chunk.get("choices", [])
+                    if not choices:
+                        continue
+
+                    delta = choices[0].get("delta", {}).get("content")
+                    if delta:
+                        print(delta, end="", flush=True)
+                        parts.append(delta)
+
+        print()
+        return Message(role=Role.ASSISTANT, content="".join(parts))
