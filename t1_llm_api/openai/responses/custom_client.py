@@ -16,6 +16,28 @@ class CustomOpenAIResponsesClient(BaseOpenAIClient):
     and handle its unique event-based streaming format.
     """
 
+    def _headers(self) -> dict[str, str]:
+        return {
+            "Authorization": self._api_key,
+            "Content-Type": "application/json",
+        }
+
+    def _build_input(self, messages: list[Message]) -> list[dict]:
+        return [message.to_dict() for message in messages]
+
+    def _extract_output_text(self, data: dict) -> str:
+        if data.get("output_text"):
+            return data["output_text"]
+
+        parts: list[str] = []
+        for item in data.get("output", []):
+            if item.get("type") != "message":
+                continue
+            for content in item.get("content", []):
+                if content.get("type") == "output_text" and content.get("text"):
+                    parts.append(content["text"])
+        return "".join(parts)
+
     def response(self, messages: list[Message], **kwargs) -> Message:
         """
         Get a synchronous response using raw HTTP POST request.
@@ -35,15 +57,24 @@ class CustomOpenAIResponsesClient(BaseOpenAIClient):
             Uses the Responses API format with 'instructions' and 'input' parameters.
             The response is printed to stdout before being returned.
         """
-        #TODO:
-        # https://developers.openai.com/api/docs/guides/text?lang=curl
-        # - Prepare headers with authorization and content type
-        # - Prepare input messages
-        # - Execute post request to AI API (use `requests`)
-        # - Parse response
-        # - Print response to console
-        # - Return ASSISTANT message
-        raise NotImplementedError
+        response = requests.post(
+            url=self._endpoint,
+            headers=self._headers(),
+            json={
+                "model": self._model_name,
+                "instructions": self._system_prompt,
+                "input": self._build_input(messages),
+            },
+        )
+        if response.status_code != 200:
+            raise Exception(f"HTTP {response.status_code}: {response.text}")
+
+        content = self._extract_output_text(response.json())
+        if not content:
+            raise ValueError("No output text has been present in the response")
+
+        print(content)
+        return Message(role=Role.ASSISTANT, content=content)
 
     async def stream_response(self, messages: list[Message], **kwargs) -> Message:
         """
@@ -64,13 +95,50 @@ class CustomOpenAIResponsesClient(BaseOpenAIClient):
             Listens for 'response.output_text.delta' events to build the response.
             Each line with "event: " specifies the event type, followed by "data: " with the payload.
         """
-        #TODO:
-        # https://developers.openai.com/api/docs/guides/text?lang=curl
-        # - Prepare headers with authorization and content type
-        # - Prepare input messages
-        # - Execute post request to AI API (use `aiohttp`)
-        # - Handle stream with events
-        # - Parse response
-        # - Print chunks to console
-        # - Return ASSISTANT message
-        raise NotImplementedError
+        parts: list[str] = []
+        current_event: str | None = None
+
+        async with aiohttp.ClientSession() as session:
+            async with session.post(
+                url=self._endpoint,
+                headers=self._headers(),
+                json={
+                    "model": self._model_name,
+                    "instructions": self._system_prompt,
+                    "input": self._build_input(messages),
+                    "stream": True,
+                },
+            ) as response:
+                if response.status != 200:
+                    raise Exception(f"HTTP {response.status}: {await response.text()}")
+
+                while True:
+                    raw_line = await response.content.readline()
+                    if not raw_line:
+                        break
+
+                    line = raw_line.decode("utf-8").rstrip("\r\n")
+                    if line.startswith("event: "):
+                        current_event = line[len("event: "):].strip()
+                        continue
+                    if not line.startswith("data: "):
+                        if line == "":
+                            current_event = None
+                        continue
+
+                    data = line[len("data: "):]
+                    if data == "[DONE]":
+                        break
+
+                    payload = json.loads(data)
+                    event_type = current_event or payload.get("type")
+                    if event_type != "response.output_text.delta":
+                        continue
+
+                    delta = payload.get("delta")
+                    if delta:
+                        print(delta, end="", flush=True)
+                        parts.append(delta)
+
+        print()
+        return Message(role=Role.ASSISTANT, content="".join(parts))
