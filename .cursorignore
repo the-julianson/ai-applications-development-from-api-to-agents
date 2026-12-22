@@ -1,0 +1,7 @@
+# Agent file tools and indexing cannot read these.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json

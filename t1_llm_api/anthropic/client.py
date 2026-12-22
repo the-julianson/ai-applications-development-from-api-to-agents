@@ -28,14 +28,20 @@ class AnthropicAIClient(AIClient):
             api_key (str): The Anthropic API key for authentication.
             system_prompt (str): The system instruction to guide Claude's behavior.
         """
-        #TODO:
-        # Call to __init__ of super class
-        # Add Anthropic and AsyncAnthropic clients https://github.com/anthropics/anthropic-sdk-python?tab=readme-ov-file#usage
-        # (In readme you can find samples with both of these clients)
-        # Useful links with request/response samples:
-        #   - https://docs.anthropic.com/en/api/overview
-        #   - https://docs.anthropic.com/en/api/messages
-        raise NotImplementedError
+        super().__init__(
+            endpoint=endpoint,
+            model_name=model_name,
+            api_key=api_key,
+            system_prompt=system_prompt,
+        )
+        self._client = Anthropic(api_key=self._api_key)
+        self._async_client = AsyncAnthropic(api_key=self._api_key)
+
+    def _build_messages(self, messages: list[Message]) -> list[dict]:
+        return [message.to_dict() for message in messages]
+
+    def _max_tokens(self, kwargs: dict) -> int:
+        return kwargs.get("max_tokens", 1024)
 
     def response(self, messages: list[Message], **kwargs) -> Message:
         """
@@ -53,12 +59,17 @@ class AnthropicAIClient(AIClient):
             Response content blocks are concatenated into a single text response.
             The response is printed to stdout before being returned.
         """
-        #TODO:
-        # - Add System prompt
-        # - Call client
-        # - Print response to console
-        # - Return ASSISTANT message
-        raise NotImplementedError
+        result = self._client.messages.create(
+            model=self._model_name,
+            max_tokens=self._max_tokens(kwargs),
+            system=self._system_prompt,
+            messages=self._build_messages(messages),
+        )
+        content = "".join(
+            block.text for block in result.content if getattr(block, "type", None) == "text"
+        )
+        print(content)
+        return Message(role=Role.ASSISTANT, content=content)
 
     async def stream_response(self, messages: list[Message], **kwargs) -> Message:
         """
@@ -78,10 +89,23 @@ class AnthropicAIClient(AIClient):
             Listens for 'content_block_delta' events with text deltas.
             Each delta is printed to stdout as it arrives for real-time display.
         """
-        #TODO:
-        # - Add System prompt
-        # - Call client with streaming mode
-        # - Handle stream with chunks
-        # - Print response to console
-        # - Return ASSISTANT message
-        raise NotImplementedError
+        stream = await self._async_client.messages.create(
+            model=self._model_name,
+            max_tokens=self._max_tokens(kwargs),
+            system=self._system_prompt,
+            messages=self._build_messages(messages),
+            stream=True,
+        )
+
+        parts: list[str] = []
+        async for event in stream:
+            if event.type != "content_block_delta":
+                continue
+            if getattr(event.delta, "type", None) != "text_delta":
+                continue
+            delta = event.delta.text
+            if delta:
+                print(delta, end="", flush=True)
+                parts.append(delta)
+        print()
+        return Message(role=Role.ASSISTANT, content="".join(parts))

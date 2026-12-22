@@ -4,10 +4,36 @@ Configuration constants for AI service integrations.
 This module centralizes all API endpoints, API keys, models, and default configuration
 values used across different AI service providers (OpenAI, Anthropic, Gemini).
 
-All API keys are loaded from environment variables for security.
+All API keys are loaded from the repo-root `.env` file, then from the process
+environment. Existing environment variables win over `.env`.
 """
 
 import os
+from pathlib import Path
+
+
+def _load_dotenv(path: Path) -> None:
+    """Load KEY=value lines into the environment without overriding existing vars."""
+    if not path.is_file():
+        return
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[len("export ") :].strip()
+        key, sep, value = line.partition("=")
+        if not sep:
+            continue
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
+            value = value[1:-1]
+        if key:
+            os.environ.setdefault(key, value)
+
+
+_load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 # Default system prompt used across all AI services
 DEFAULT_SYSTEM_PROMPT = "You are an assistant who answers concisely and informatively."

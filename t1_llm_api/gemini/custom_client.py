@@ -16,6 +16,41 @@ class CustomGeminiAIClient(AIClient):
     and handle its Server-Sent Events (SSE) streaming format.
     """
 
+    def _headers(self) -> dict[str, str]:
+        return {
+            "x-goog-api-key": self._api_key,
+            "Content-Type": "application/json",
+        }
+
+    def _build_contents(self, messages: list[Message]) -> list[dict]:
+        contents: list[dict] = []
+        for message in messages:
+            role = "model" if message.role == Role.ASSISTANT else message.role.value
+            contents.append({
+                "role": role,
+                "parts": [{"text": message.content}],
+            })
+        return contents
+
+    def _request_body(self, messages: list[Message], kwargs: dict) -> dict:
+        return {
+            "system_instruction": {
+                "parts": [{"text": self._system_prompt}],
+            },
+            "contents": self._build_contents(messages),
+            "generationConfig": {
+                "maxOutputTokens": kwargs.get("max_tokens", 1024),
+            },
+        }
+
+    def _extract_text(self, data: dict) -> str:
+        parts: list[str] = []
+        for candidate in data.get("candidates", []):
+            for part in candidate.get("content", {}).get("parts", []):
+                if part.get("text"):
+                    parts.append(part["text"])
+        return "".join(parts)
+
     def response(self, messages: list[Message], **kwargs) -> Message:
         """
         Get a synchronous response using raw HTTP POST request.
@@ -36,15 +71,21 @@ class CustomGeminiAIClient(AIClient):
             Uses 'x-goog-api-key' header for authentication.
             Response candidates contain content parts that are concatenated.
         """
-        #TODO:
-        # https://ai.google.dev/gemini-api/docs/text-generation
-        # - Prepare headers with api key and content type
-        # - Add System prompt
-        # - Execute post request to AI API (use `requests`)
-        # - Parse response
-        # - Print response to console
-        # - Return ASSISTANT message
-        raise NotImplementedError
+        response = requests.post(
+            url=f"{self._endpoint}/{self._model_name}:generateContent",
+            headers=self._headers(),
+            json=self._request_body(messages, kwargs),
+        )
+        if response.status_code != 200:
+            raise Exception(f"HTTP {response.status_code}: {response.text}")
+
+        data = response.json()
+        if not data.get("candidates"):
+            raise ValueError("No candidates have been present in the response")
+
+        content = self._extract_text(data)
+        print(content)
+        return Message(role=Role.ASSISTANT, content=content)
 
     async def stream_response(self, messages: list[Message], **kwargs) -> Message:
         """
@@ -66,13 +107,26 @@ class CustomGeminiAIClient(AIClient):
             Each SSE chunk contains candidates with content parts.
             Each text chunk is printed to stdout as it arrives.
         """
-        #TODO:
-        # https://ai.google.dev/gemini-api/docs/text-generation
-        # - Prepare headers with api key and content type
-        # - Add System prompt
-        # - Execute post request to AI API (use `aiohttp`)
-        # - Handle stream with chunks
-        # - Parse response
-        # - Print chunks to console
-        # - Return ASSISTANT message
-        raise NotImplementedError
+        parts: list[str] = []
+        async with aiohttp.ClientSession() as session:
+            async with session.post(
+                url=f"{self._endpoint}/{self._model_name}:streamGenerateContent?alt=sse",
+                headers=self._headers(),
+                json=self._request_body(messages, kwargs),
+            ) as response:
+                if response.status != 200:
+                    raise Exception(f"HTTP {response.status}: {await response.text()}")
+
+                async for raw_line in response.content:
+                    line = raw_line.decode("utf-8").strip()
+                    if not line.startswith("data: "):
+                        continue
+
+                    payload = json.loads(line[len("data: "):])
+                    text = self._extract_text(payload)
+                    if text:
+                        print(text, end="", flush=True)
+                        parts.append(text)
+
+        print()
+        return Message(role=Role.ASSISTANT, content="".join(parts))

@@ -28,10 +28,32 @@ class GeminiAIClient(AIClient):
             api_key (str): The Google API key for authentication.
             system_prompt (str): The system instruction to guide the model's behavior.
         """
-        #TODO:
-        # Call to __init__ of super class
-        # Add genai.Client https://ai.google.dev/gemini-api/docs/text-generation#python_4
-        raise NotImplementedError
+        super().__init__(
+            endpoint=endpoint,
+            model_name=model_name,
+            api_key=api_key,
+            system_prompt=system_prompt,
+        )
+        self._client = genai.Client(api_key=self._api_key)
+
+    def _build_contents(self, messages: list[Message]) -> list[dict]:
+        contents: list[dict] = []
+        for message in messages:
+            role = "model" if message.role == Role.ASSISTANT else message.role.value
+            contents.append({
+                "role": role,
+                "parts": [{"text": message.content}],
+            })
+        return contents
+
+    def _config(self, kwargs: dict) -> types.GenerateContentConfig:
+        return types.GenerateContentConfig(
+            system_instruction=self._system_prompt,
+            max_output_tokens=kwargs.get("max_tokens", 1024),
+        )
+
+    def _latest_user_text(self, messages: list[Message]) -> str:
+        return messages[-1].content
 
     def response(self, messages: list[Message], **kwargs) -> Message:
         """
@@ -48,12 +70,15 @@ class GeminiAIClient(AIClient):
             Gemini uses 'system_instruction' parameter for system-level guidance.
             The response is printed to stdout before being returned.
         """
-        #TODO:
-        # - Add System prompt
-        # - Call client
-        # - Print response to console
-        # - Return ASSISTANT message
-        raise NotImplementedError
+        chat = self._client.chats.create(
+            model=self._model_name,
+            config=self._config(kwargs),
+            history=self._build_contents(messages[:-1]),
+        )
+        result = chat.send_message(self._latest_user_text(messages))
+        content = result.text or ""
+        print(content)
+        return Message(role=Role.ASSISTANT, content=content)
 
     async def stream_response(self, messages: list[Message], **kwargs) -> Message:
         """
@@ -73,10 +98,18 @@ class GeminiAIClient(AIClient):
             Uses the async streaming interface provided by the Gemini SDK.
             Each chunk's text is printed to stdout as it arrives.
         """
-        #TODO:
-        # - Add System prompt
-        # - Call client with streaming mode
-        # - Handle stream with chunks
-        # - Print response to console
-        # - Return ASSISTANT message
-        raise NotImplementedError
+        chat = self._client.aio.chats.create(
+            model=self._model_name,
+            config=self._config(kwargs),
+            history=self._build_contents(messages[:-1]),
+        )
+        stream = await chat.send_message_stream(self._latest_user_text(messages))
+
+        parts: list[str] = []
+        async for chunk in stream:
+            text = chunk.text
+            if text:
+                print(text, end="", flush=True)
+                parts.append(text)
+        print()
+        return Message(role=Role.ASSISTANT, content="".join(parts))
