@@ -126,3 +126,19 @@ The live tests currently check:
 - Anthropic: temperature `0.0` is more stable than `1.0`
 
 Without `--run-live` or `RUN_LIVE_LLM_TESTS=1`, those tests are skipped on purpose.
+
+---
+
+## Screenshots
+
+These captures are from live Task 2 runs. API key headers are redacted.
+
+![Pytest cassette suite](test-screenshots/pytest.png)
+
+![OpenAI Chat Completions output tuning](test-screenshots/openai-chat-completions.png)
+
+![OpenAI Responses output tuning](test-screenshots/openai-responses.png)
+
+![Anthropic output tuning](test-screenshots/anthropic.png)
+
+A new Gemini chat screenshot is not included here. The free-tier daily quota for `gemini-3-flash-preview` was exhausted when these captures were made.
