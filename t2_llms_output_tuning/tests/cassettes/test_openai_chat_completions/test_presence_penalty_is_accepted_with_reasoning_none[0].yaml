@@ -1,0 +1,109 @@
+interactions:
+- request:
+    body: '{"model": "gpt-5.6-terra", "messages": [{"role": "user", "content": "Write
+      a paragraph about the ocean"}], "presence_penalty": 0.0, "reasoning_effort":
+      "none"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Authorization:
+      - REDACTED
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '159'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.openai.com/v1/chat/completions
+  response:
+    body:
+      string: "{\n  \"id\": \"chatcmpl-EyIfAUkbJ9xYjUhT7BtOPhKevx7po\",\n  \"object\":
+        \"chat.completion\",\n  \"created\": 1798040128,\n  \"model\": \"gpt-5.6-terra\",\n
+        \ \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\":
+        \"assistant\",\n        \"content\": \"The ocean is a vast and powerful part
+        of Earth, covering more than two-thirds of the planet\u2019s surface and supporting
+        countless forms of life. Its waves, currents, and tides shape coastlines and
+        influence weather around the world. Beneath the surface, coral reefs, deep-sea
+        trenches, fish, whales, and microscopic organisms form complex ecosystems
+        that are still not fully understood. The ocean also provides food, transportation,
+        and oxygen, making it essential to life on Earth.\",\n        \"refusal\":
+        null,\n        \"annotations\": []\n      },\n      \"finish_reason\": \"stop\"\n
+        \   }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 12,\n    \"completion_tokens\":
+        97,\n    \"total_tokens\": 109,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\":
+        0,\n      \"cache_write_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n
+        \   \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\":
+        0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\":
+        0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\":
+        null\n}\n"
+    headers:
+      CF-Cache-Status:
+      - DYNAMIC
+      CF-Ray:
+      - a6e86fae4cc5081f-IAD
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 15:35:31 GMT
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      X-Content-Type-Options:
+      - nosniff
+      access-control-expose-headers:
+      - X-Request-ID
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      content-length:
+      - '1276'
+      openai-organization:
+      - personal-njegu4
+      openai-processing-ms:
+      - '3378'
+      openai-project:
+      - proj_XaEWgJaMiVmpOGy96GoVdSq8
+      openai-version:
+      - '2020-10-01'
+      set-cookie:
+      - __cf_bm=MENc56WQGcuSmuxNepWsai_1ztoQCZZUTmlJ8Prjdao-1798040127.7321525-1.0.1.1-i9q28f6NAgPLYCym6qb3tX33S23PQiiK4WTHeb9wT7_PuuPXAhIIOIhWqTj3JMzjus5MkPXbK1TLwaSYtJN24b9JrNKStSxaV0zzT3UCmi_zTzYOjDf7bbvUR72Td2rg;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com;
+        Expires=Wed, 23 Dec 2026 16:05:31 GMT
+      x-openai-proxy-wasm:
+      - v0.1
+      x-ratelimit-limit-requests:
+      - '5000'
+      x-ratelimit-limit-tokens:
+      - '1000000'
+      x-ratelimit-remaining-requests:
+      - '4999'
+      x-ratelimit-remaining-tokens:
+      - '999989'
+      x-ratelimit-reset-requests:
+      - 12ms
+      x-ratelimit-reset-tokens:
+      - 0s
+      x-request-id:
+      - req_f6fab56679dc4a319fd42fecab86450c
+      x-sd-band:
+      - '0'
+      x-sd-route-type:
+      - '1'
+      x-sd-routed-to:
+      - u16
+    status:
+      code: 200
+      message: OK
+version: 1

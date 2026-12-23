@@ -1,0 +1,111 @@
+interactions:
+- request:
+    body: '{"model": "gpt-5.6-terra", "messages": [{"role": "user", "content": "Why
+      white is white?"}], "temperature": 0.0, "reasoning_effort": "none"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Authorization:
+      - REDACTED
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '140'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.openai.com/v1/chat/completions
+  response:
+    body:
+      string: "{\n  \"id\": \"chatcmpl-EyH1cctGBNoKgGWAcqFPHwFnrGkDd\",\n  \"object\":
+        \"chat.completion\",\n  \"created\": 1798033832,\n  \"model\": \"gpt-5.6-terra\",\n
+        \ \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\":
+        \"assistant\",\n        \"content\": \"White appears white because it reflects
+        or scatters most visible wavelengths of light roughly equally into your eyes.\\n\\n-
+        A red object absorbs most colors and reflects mainly red light.\\n- A blue
+        object reflects mainly blue light.\\n- A white object reflects red, green,
+        blue, and the other visible colors together.\\n\\nYour brain interprets that
+        balanced mix of visible light as white.\\n\\nFor example, snow looks white
+        because its many tiny ice crystals scatter sunlight in all directions and
+        across many wavelengths. Paper looks white because its fibers reflect and
+        scatter most of the light falling on it.\\n\\nWhite is not a single wavelength
+        of light like pure red or green; it is usually a combination of many wavelengths.\",\n
+        \       \"refusal\": null,\n        \"annotations\": []\n      },\n      \"finish_reason\":
+        \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 11,\n    \"completion_tokens\":
+        138,\n    \"total_tokens\": 149,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\":
+        0,\n      \"cache_write_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n
+        \   \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\":
+        0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\":
+        0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\":
+        null\n}\n"
+    headers:
+      CF-Cache-Status:
+      - DYNAMIC
+      CF-Ray:
+      - a6e7d5fa78349261-IAD
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 13:50:35 GMT
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      X-Content-Type-Options:
+      - nosniff
+      access-control-expose-headers:
+      - X-Request-ID
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      content-length:
+      - '1521'
+      openai-organization:
+      - personal-njegu4
+      openai-processing-ms:
+      - '3606'
+      openai-project:
+      - proj_XaEWgJaMiVmpOGy96GoVdSq8
+      openai-version:
+      - '2020-10-01'
+      set-cookie:
+      - __cf_bm=scVTZ0LDuipEmoNRur0ACeEFCTqNgaMkIAw4N0QNBtw-1798033832.0820098-1.0.1.1-DXzhDGW.Z4A4ELtJlzvyQR7c8kP187vCE5DMvnH1BqH7iTEDtUZemo2u.2NqHsI8_FltGLgyqU4he.HkLDG5IeZ4IpW1SJov7.rUF1p9PebgmklCnAcgqShTZ5jDQKHJ;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com;
+        Expires=Wed, 23 Dec 2026 14:20:35 GMT
+      x-openai-proxy-wasm:
+      - v0.1
+      x-ratelimit-limit-requests:
+      - '5000'
+      x-ratelimit-limit-tokens:
+      - '1000000'
+      x-ratelimit-remaining-requests:
+      - '4999'
+      x-ratelimit-remaining-tokens:
+      - '999993'
+      x-ratelimit-reset-requests:
+      - 12ms
+      x-ratelimit-reset-tokens:
+      - 0s
+      x-request-id:
+      - req_787ad01168034c32a8cccf7ff15949d4
+      x-sd-band:
+      - '0'
+      x-sd-route-type:
+      - '1'
+      x-sd-routed-to:
+      - u62
+    status:
+      code: 200
+      message: OK
+version: 1

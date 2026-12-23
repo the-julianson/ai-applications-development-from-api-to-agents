@@ -1,0 +1,101 @@
+interactions:
+- request:
+    body: '{"model": "gpt-5.6-terra", "messages": [{"role": "user", "content": "Explain
+      quantum computing"}], "max_completion_tokens": 50}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Authorization:
+      - REDACTED
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '127'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.openai.com/v1/chat/completions
+  response:
+    body:
+      string: "{\n  \"id\": \"chatcmpl-EyHiFc5Fkpzwj6dhVjAhJrCE6b8Fg\",\n  \"object\":
+        \"chat.completion\",\n  \"created\": 1798036475,\n  \"model\": \"gpt-5.6-terra\",\n
+        \ \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\":
+        \"assistant\",\n        \"content\": \"\",\n        \"refusal\": null,\n        \"annotations\":
+        []\n      },\n      \"finish_reason\": \"length\"\n    }\n  ],\n  \"usage\":
+        {\n    \"prompt_tokens\": 9,\n    \"completion_tokens\": 50,\n    \"total_tokens\":
+        59,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"cache_write_tokens\":
+        0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\":
+        {\n      \"reasoning_tokens\": 50,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\":
+        0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\":
+        \"default\",\n  \"system_fingerprint\": null\n}\n"
+    headers:
+      CF-Cache-Status:
+      - DYNAMIC
+      CF-Ray:
+      - a6e816814919c578-IAD
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 14:34:36 GMT
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      X-Content-Type-Options:
+      - nosniff
+      access-control-expose-headers:
+      - X-Request-ID
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      content-length:
+      - '796'
+      openai-organization:
+      - personal-njegu4
+      openai-processing-ms:
+      - '1322'
+      openai-project:
+      - proj_XaEWgJaMiVmpOGy96GoVdSq8
+      openai-version:
+      - '2020-10-01'
+      set-cookie:
+      - __cf_bm=KI5iQ3c9vYKTQcLSxVslIFX4RhFlEYQaBub91KKCuls-1798036475.0869873-1.0.1.1-DqoMF5TsCeP7nFJN9YAaQHV_cj1xfxApFxx7XtZx6NWMQM1qeJrqGCd_uL9PZr.rCMeYwIWjQEyQ1kd_KDq1_rAr1iVCFWhU7uX3mGWR9y_r4ZTBzNAAHVJH064Kq4sD;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com;
+        Expires=Wed, 23 Dec 2026 15:04:36 GMT
+      x-openai-proxy-wasm:
+      - v0.1
+      x-ratelimit-limit-requests:
+      - '5000'
+      x-ratelimit-limit-tokens:
+      - '1000000'
+      x-ratelimit-remaining-requests:
+      - '4999'
+      x-ratelimit-remaining-tokens:
+      - '999991'
+      x-ratelimit-reset-requests:
+      - 12ms
+      x-ratelimit-reset-tokens:
+      - 0s
+      x-request-id:
+      - req_53e4d7b363ea4ca882f578de7f0a6cb1
+      x-sd-band:
+      - '0'
+      x-sd-route-type:
+      - '1'
+      x-sd-routed-to:
+      - u5
+    status:
+      code: 200
+      message: OK
+version: 1

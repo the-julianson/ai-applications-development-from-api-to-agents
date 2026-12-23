@@ -1,0 +1,95 @@
+interactions:
+- request:
+    body: '{"model": "claude-haiku-4-5", "max_tokens": 1024, "messages": [{"role":
+      "user", "content": "List 3 programming languages with their year of creation"}],
+      "output_config": {"format": {"type": "json_schema", "schema": {"type": "object",
+      "additionalProperties": false, "properties": {"languages": {"type": "array",
+      "items": {"type": "object", "additionalProperties": false, "properties": {"name":
+      {"type": "string"}, "year": {"type": "integer"}}, "required": ["name", "year"]}}}}}}}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '478'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+      X-Api-Key:
+      - REDACTED
+      anthropic-version:
+      - '2023-06-01'
+    method: POST
+    uri: https://api.anthropic.com/v1/messages
+  response:
+    body:
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJxzjdeSZA235ZTh27UA","type":"message","role":"assistant","content":[{"type":"text","text":"{\"languages\":[{\"name\":\"Python\",\"year\":1991},{\"name\":\"Java\",\"year\":1995},{\"name\":\"JavaScript\",\"year\":1995}]}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":233,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":38,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+    headers:
+      CF-RAY:
+      - a6e8b5a01aa8c607-IAD
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 16:23:13 GMT
+      Server:
+      - cloudflare
+      Transfer-Encoding:
+      - chunked
+      X-Robots-Tag:
+      - none
+      accept-encoding:
+      - gzip, identity
+      anthropic-organization-id:
+      - f0359cd3-1168-4d3c-a0a2-1f408ba34a12
+      anthropic-ratelimit-input-tokens-limit:
+      - '5000000'
+      anthropic-ratelimit-input-tokens-remaining:
+      - '5000000'
+      anthropic-ratelimit-input-tokens-reset:
+      - '2026-12-23T16:23:13Z'
+      anthropic-ratelimit-output-tokens-limit:
+      - '1000000'
+      anthropic-ratelimit-output-tokens-remaining:
+      - '1000000'
+      anthropic-ratelimit-output-tokens-reset:
+      - '2026-12-23T16:23:13Z'
+      anthropic-ratelimit-requests-limit:
+      - '5000'
+      anthropic-ratelimit-requests-remaining:
+      - '4999'
+      anthropic-ratelimit-requests-reset:
+      - '2026-12-23T16:23:12Z'
+      anthropic-ratelimit-tokens-limit:
+      - '6000000'
+      anthropic-ratelimit-tokens-remaining:
+      - '6000000'
+      anthropic-ratelimit-tokens-reset:
+      - '2026-12-23T16:23:13Z'
+      anthropic-workspace-id:
+      - wrkspc_019LU3yzf3hsDYd6CME7YUEJ
+      cf-cache-status:
+      - DYNAMIC
+      content-length:
+      - '640'
+      request-id:
+      - req_011CiJxzjTyfWa8TRskxL3hY
+      server-timing:
+      - x-originResponse;dur=916
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      traceresponse:
+      - 00-406c23821f715ded94383b004eb894fc-424f7872c3d2fef3-01
+      vary:
+      - Accept-Encoding
+    status:
+      code: 200
+      message: OK
+version: 1

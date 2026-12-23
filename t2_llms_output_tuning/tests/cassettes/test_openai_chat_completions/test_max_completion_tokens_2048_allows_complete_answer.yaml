@@ -1,0 +1,171 @@
+interactions:
+- request:
+    body: '{"model": "gpt-5.6-terra", "messages": [{"role": "user", "content": "Explain
+      quantum computing"}], "max_completion_tokens": 2048}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Authorization:
+      - REDACTED
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '129'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.openai.com/v1/chat/completions
+  response:
+    body:
+      string: "{\n  \"id\": \"chatcmpl-EyHiH3MaCKNFCCYVF5bipywU0d1Fa\",\n  \"object\":
+        \"chat.completion\",\n  \"created\": 1798036477,\n  \"model\": \"gpt-5.6-terra\",\n
+        \ \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\":
+        \"assistant\",\n        \"content\": \"Quantum computing is a way of processing
+        information using effects from quantum physics\u2014the rules that govern
+        very small things like atoms and electrons.\\n\\n## Classical computers\\n\\nOrdinary
+        computers use **bits**, which are either:\\n\\n- `0`\\n- `1`\\n\\nEverything
+        a classical computer does\u2014web browsing, spreadsheets, games, AI\u2014is
+        ultimately represented using huge numbers of these bits.\\n\\n## Quantum computers
+        and qubits\\n\\nQuantum computers use **quantum bits**, or **qubits**.\\n\\nA
+        qubit can be measured as either `0` or `1`, but before measurement it can
+        exist in a **superposition**: a quantum state with some probability of becoming
+        `0` and some probability of becoming `1`.\\n\\nFor example, one qubit might
+        have:\\n\\n- 50% chance of measuring as `0`\\n- 50% chance of measuring as
+        `1`\\n\\nThis does *not* simply mean it stores both answers in an ordinary,
+        directly readable way. Measuring it gives only one result, which makes quantum
+        algorithm design difficult and important.\\n\\n## Key ideas\\n\\n### 1. Superposition\\n\\nA
+        classical bit is definitely 0 or 1. A qubit can be in a mixture of possibilities
+        until measured.\\n\\nWith multiple qubits, the number of possible joint states
+        grows rapidly:\\n\\n- 1 qubit represents amplitudes for 2 possibilities\\n-
+        2 qubits represent amplitudes for 4 possibilities\\n- 3 qubits represent amplitudes
+        for 8 possibilities\\n- \\\\(n\\\\) qubits represent amplitudes for \\\\(2^n\\\\)
+        possibilities\\n\\nThis exponential state space is part of why quantum computers
+        can potentially solve certain problems efficiently.\\n\\n### 2. Entanglement\\n\\nQubits
+        can become **entangled**, meaning their states become linked in a way classical
+        bits cannot reproduce.\\n\\nFor instance, two entangled qubits may always
+        produce matching results when measured, even though neither qubit had a fixed
+        individual value beforehand. Entanglement lets quantum algorithms coordinate
+        many possible outcomes in useful ways.\\n\\n### 3. Interference\\n\\nQuantum
+        states behave somewhat like waves. Waves can reinforce each other or cancel
+        each other out.\\n\\nQuantum algorithms are designed to make wrong answers
+        cancel out and correct answers become more likely when measured. This is the
+        central trick: quantum computers do not simply \u201Ctry every answer at once\u201D
+        and reveal all answers. They use interference to increase the probability
+        of useful answers.\\n\\n## Quantum gates\\n\\nClassical computers use logic
+        gates such as AND, OR, and NOT. Quantum computers use **quantum gates**, which
+        transform qubits.\\n\\nExamples include:\\n\\n- **X gate**: similar to NOT;
+        flips `0` to `1` and vice versa.\\n- **Hadamard gate**: creates superposition.\\n-
+        **CNOT gate**: can entangle two qubits.\\n\\nA sequence of gates is called
+        a **quantum circuit**.\\n\\n## Measurement\\n\\nAt the end of a computation,
+        qubits are measured. Measurement produces ordinary classical bits\u20140s
+        and 1s.\\n\\nBecause outcomes can be probabilistic, a quantum program is often
+        run many times. The distribution of results reveals the answer.\\n\\n## What
+        quantum computers could be good for\\n\\nQuantum computers are not expected
+        to replace laptops or normal servers. They may be useful for particular types
+        of problems, including:\\n\\n- **Cryptography:** Shor\u2019s algorithm could
+        factor large integers efficiently enough to threaten some widely used public-key
+        encryption systems, such as RSA, if sufficiently large fault-tolerant quantum
+        computers are built.\\n- **Searching:** Grover\u2019s algorithm can speed
+        up unstructured search problems, though only by a quadratic\u2014not exponential\u2014factor.\\n-
+        **Chemistry and materials science:** Simulating molecules, chemical reactions,
+        catalysts, batteries, and new materials is a natural potential application
+        because molecules are themselves quantum systems.\\n- **Optimization and machine
+        learning:** Possible applications exist, but practical advantages are still
+        uncertain for many real-world cases.\\n- **Physics simulation:** Modeling
+        quantum materials and fundamental physical systems.\\n\\n## Why they are difficult
+        to build\\n\\nQuantum states are extremely fragile. Interaction with heat,
+        radiation, vibration, or the environment can cause **decoherence**, destroying
+        quantum information.\\n\\nMajor challenges include:\\n\\n- keeping qubits
+        isolated enough to remain quantum,\\n- accurately controlling them,\\n- reducing
+        noise and errors,\\n- scaling from dozens or hundreds of physical qubits to
+        the large numbers needed for reliable useful computations,\\n- implementing
+        quantum error correction.\\n\\nMany current quantum machines are called **noisy
+        intermediate-scale quantum** (NISQ) devices: they can perform experiments
+        but are not yet capable of most large, error-corrected practical applications.\\n\\n##
+        Types of quantum hardware\\n\\nResearchers build qubits using different physical
+        systems, including:\\n\\n- superconducting circuits,\\n- trapped ions,\\n-
+        neutral atoms,\\n- photons,\\n- silicon-based spin qubits,\\n- topological
+        approaches.\\n\\nEach approach has different tradeoffs in speed, reliability,
+        cooling requirements, and scalability.\\n\\n## In one sentence\\n\\nA quantum
+        computer uses superposition, entanglement, and interference to manipulate
+        probabilities in ways that can make a small set of specialized computational
+        problems much faster than on classical computers.\",\n        \"refusal\":
+        null,\n        \"annotations\": []\n      },\n      \"finish_reason\": \"stop\"\n
+        \   }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 9,\n    \"completion_tokens\":
+        1079,\n    \"total_tokens\": 1088,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\":
+        0,\n      \"cache_write_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n
+        \   \"completion_tokens_details\": {\n      \"reasoning_tokens\": 43,\n      \"audio_tokens\":
+        0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\":
+        0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\":
+        null\n}\n"
+    headers:
+      CF-Cache-Status:
+      - DYNAMIC
+      CF-Ray:
+      - a6e8168a89ea69fa-IAD
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 14:34:58 GMT
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      X-Content-Type-Options:
+      - nosniff
+      access-control-expose-headers:
+      - X-Request-ID
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      content-length:
+      - '6080'
+      openai-organization:
+      - personal-njegu4
+      openai-processing-ms:
+      - '21972'
+      openai-project:
+      - proj_XaEWgJaMiVmpOGy96GoVdSq8
+      openai-version:
+      - '2020-10-01'
+      set-cookie:
+      - __cf_bm=hU9.8x0G8zhzfhj0Ak.gzvwnAkBNJZyR0o.H1pBbdfg-1798036476.5674214-1.0.1.1-csCuBnGxitylb7Xd87wuexlpshfIykAajI.FEANzjUWzBRcb3ysWRRVvKwcxFPtjDMmHEvFn.VH3nDD9RitRl77BLObS8pQtAOgWp5KDkAnq3Cdzoerj5JE.dJHlFPcf;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com;
+        Expires=Wed, 23 Dec 2026 15:04:58 GMT
+      x-openai-proxy-wasm:
+      - v0.1
+      x-ratelimit-limit-requests:
+      - '5000'
+      x-ratelimit-limit-tokens:
+      - '1000000'
+      x-ratelimit-remaining-requests:
+      - '4999'
+      x-ratelimit-remaining-tokens:
+      - '999990'
+      x-ratelimit-reset-requests:
+      - 12ms
+      x-ratelimit-reset-tokens:
+      - 0s
+      x-request-id:
+      - req_fca7182625e749beae33d4f29a9f0909
+      x-sd-band:
+      - '0'
+      x-sd-route-type:
+      - '1'
+      x-sd-routed-to:
+      - u16
+    status:
+      code: 200
+      message: OK
+version: 1

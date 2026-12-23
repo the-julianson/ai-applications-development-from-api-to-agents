@@ -63,12 +63,16 @@ def pytest_recording_configure(config, vcr):
 
 
 def pytest_addoption(parser):
-    parser.addoption(
-        "--run-live",
-        action="store_true",
-        default=False,
-        help="Run live LLM tests that spend tokens",
-    )
+    # Task 2 registers the same flag when both suites are collected.
+    try:
+        parser.addoption(
+            "--run-live",
+            action="store_true",
+            default=False,
+            help="Run live LLM tests that spend tokens",
+        )
+    except ValueError:
+        pass
 
 
 def pytest_configure(config):

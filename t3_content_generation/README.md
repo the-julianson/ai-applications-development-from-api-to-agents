@@ -90,7 +90,7 @@ Cassette tests replay the recorded API calls, so a normal pytest run does not sp
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
-pytest
+pytest t3_content_generation/tests
 ```
 
-Live calls are skipped unless you pass `--run-live` or set `RUN_LIVE_LLM_TESTS=1`. The tests in this task use cassettes and do not need a live rerun.
+From the repository root, `pytest` also runs the Task 2 cassette suite. Live calls are skipped unless you pass `--run-live` or set `RUN_LIVE_LLM_TESTS=1`. The tests in this task use cassettes and do not need a live rerun.

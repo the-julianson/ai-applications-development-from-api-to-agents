@@ -1,0 +1,92 @@
+interactions:
+- request:
+    body: '{"model": "gpt-5.6-terra", "messages": [{"role": "user", "content": "Write
+      a paragraph about the ocean"}], "frequency_penalty": 1.5}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Authorization:
+      - REDACTED
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '132'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.openai.com/v1/chat/completions
+  response:
+    body:
+      string: "{\n  \"error\": {\n    \"message\": \"With this reasoning effort, omit
+        the listed fields to keep the model's defaults or use {\\\"frequency_penalty\\\":
+        0}.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"frequency_penalty\",\n
+        \   \"code\": \"unsupported_parameter\"\n  }\n}"
+    headers:
+      CF-Cache-Status:
+      - DYNAMIC
+      CF-Ray:
+      - a6e84fb41d4e09e5-IAD
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '260'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 15:13:38 GMT
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Vary:
+      - Origin
+      X-Content-Type-Options:
+      - nosniff
+      access-control-expose-headers:
+      - X-Request-ID
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      openai-organization:
+      - personal-njegu4
+      openai-processing-ms:
+      - '15'
+      openai-project:
+      - proj_XaEWgJaMiVmpOGy96GoVdSq8
+      openai-version:
+      - '2020-10-01'
+      set-cookie:
+      - __cf_bm=V0LL5Qxtuq1iXcOyOo8wFzXE_eyjClkSV84v0W1n4.o-1798038817.9324899-1.0.1.1-Ii1uipR_lxEWGknomerpQ5ZvdkomTfxC8SqDNnn3FvFyQGOofJ84lCk.lwlzwSnWFV6G8XQIMOJyCDpMz8wZndswrXgn5ol.NYuBwjpzVPP7jHYwElS6yNFa5FoKYp03;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com;
+        Expires=Wed, 23 Dec 2026 15:43:38 GMT
+      x-openai-proxy-wasm:
+      - v0.1
+      x-ratelimit-limit-requests:
+      - '5000'
+      x-ratelimit-limit-tokens:
+      - '1000000'
+      x-ratelimit-remaining-requests:
+      - '4999'
+      x-ratelimit-remaining-tokens:
+      - '999989'
+      x-ratelimit-reset-requests:
+      - 12ms
+      x-ratelimit-reset-tokens:
+      - 0s
+      x-request-id:
+      - req_3ec8a16e4c964eb2a8376d30131e92e1
+      x-sd-band:
+      - '0'
+      x-sd-route-type:
+      - '1'
+      x-sd-routed-to:
+      - u5
+    status:
+      code: 400
+      message: Bad Request
+version: 1

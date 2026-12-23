@@ -1,0 +1,108 @@
+interactions:
+- request:
+    body: '{"model": "gpt-5.6-terra", "messages": [{"role": "user", "content": "List
+      5 alternative uses for a paperclip"}], "top_p": 0.9, "reasoning_effort": "none"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Authorization:
+      - REDACTED
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '154'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.openai.com/v1/chat/completions
+  response:
+    body:
+      string: "{\n  \"id\": \"chatcmpl-EyH9zdLr8vcDDdxZrzlsx6Xh795qY\",\n  \"object\":
+        \"chat.completion\",\n  \"created\": 1798034351,\n  \"model\": \"gpt-5.6-terra\",\n
+        \ \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\":
+        \"assistant\",\n        \"content\": \"1. **Bookmark** \u2014 Slip it over
+        a page to mark your place in a book or notebook.  \\n2. **Zipper-pull replacement**
+        \u2014 Thread it through a broken zipper tab for a temporary grip.  \\n3.
+        **SIM-card tray ejector** \u2014 Straighten one end to open many phone SIM
+        trays.  \\n4. **Cable organizer** \u2014 Use it to loosely bundle small charging
+        cables or earbud wires.  \\n5. **Reset-button tool** \u2014 Straighten it
+        to press recessed reset buttons on routers, electronics, or toys.\",\n        \"refusal\":
+        null,\n        \"annotations\": []\n      },\n      \"finish_reason\": \"stop\"\n
+        \   }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 15,\n    \"completion_tokens\":
+        115,\n    \"total_tokens\": 130,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\":
+        0,\n      \"cache_write_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n
+        \   \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\":
+        0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\":
+        0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\":
+        null\n}\n"
+    headers:
+      CF-Cache-Status:
+      - DYNAMIC
+      CF-Ray:
+      - a6e7e2a718123f01-IAD
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 13:59:14 GMT
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      X-Content-Type-Options:
+      - nosniff
+      access-control-expose-headers:
+      - X-Request-ID
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      content-length:
+      - '1266'
+      openai-organization:
+      - personal-njegu4
+      openai-processing-ms:
+      - '2859'
+      openai-project:
+      - proj_XaEWgJaMiVmpOGy96GoVdSq8
+      openai-version:
+      - '2020-10-01'
+      set-cookie:
+      - __cf_bm=.9JzaVxmzinh2yKiYmR9B6pnrkxPPmq8NcqUCtFvKqM-1798034351.2172906-1.0.1.1-uJgWIKHbGPitBrLqSbJD.ZxTDfCnhCshQdzRTFuyXsAno1_qu8SmvX_CzL.8qOhrmwoBBJV5FrDs9sOBcmhOyHcwcjxNuXW7lfPSHYWL7U7OlFilEbSUKJAwd38YEoma;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com;
+        Expires=Wed, 23 Dec 2026 14:29:14 GMT
+      x-openai-proxy-wasm:
+      - v0.1
+      x-ratelimit-limit-requests:
+      - '5000'
+      x-ratelimit-limit-tokens:
+      - '1000000'
+      x-ratelimit-remaining-requests:
+      - '4999'
+      x-ratelimit-remaining-tokens:
+      - '999988'
+      x-ratelimit-reset-requests:
+      - 12ms
+      x-ratelimit-reset-tokens:
+      - 0s
+      x-request-id:
+      - req_2dc4c47b7b4a4287816bf53a4f1ec71a
+      x-sd-band:
+      - '0'
+      x-sd-route-type:
+      - '1'
+      x-sd-routed-to:
+      - u62
+    status:
+      code: 200
+      message: OK
+version: 1

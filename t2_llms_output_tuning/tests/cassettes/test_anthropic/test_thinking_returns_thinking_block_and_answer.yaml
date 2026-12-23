@@ -1,0 +1,99 @@
+interactions:
+- request:
+    body: '{"model": "claude-haiku-4-5", "max_tokens": 8000, "messages": [{"role":
+      "user", "content": "How many r''s are in the word strawberry?"}], "thinking":
+      {"type": "enabled", "budget_tokens": 5000}}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '192'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+      X-Api-Key:
+      - REDACTED
+      anthropic-version:
+      - '2023-06-01'
+    method: POST
+    uri: https://api.anthropic.com/v1/messages
+  response:
+    body:
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJxzp6n9rsTuNa1fMEGD","type":"message","role":"assistant","content":[{"type":"thinking","thinking":"Let
+        me spell out the word \"strawberry\" and count the r''s:\n\ns-t-r-a-w-b-e-r-r-y\n\nLooking
+        at each letter:\n- s: not an r\n- t: not an r\n- r: this is an r (1st r)\n-
+        a: not an r\n- w: not an r\n- b: not an r\n- e: not an r\n- r: this is an
+        r (2nd r)\n- r: this is an r (3rd r)\n- y: not an r\n\nSo there are 3 r''s
+        in the word \"strawberry\".","signature":"EuEECrgBCCQYAipALxrKedSIPFvEaKjSXmD59ufJJ07vbNdyq2OK5hwxwJ7kzfmL/k1mWhZyMXYXYBIzHJwFVoFcTMJ4kTWGIfPL9zIZY2xhdWRlLWhhaWt1LTQtNS0yMDI1MTAwMTgAQgh0aGlua2luZ1okZjAzNTljZDMtMTE2OC00ZDNjLWEwYTItMWY0MDhiYTM0YTEymgEbChljbGF1ZGUtaGFpa3UtNC01LTIwMjUxMDAxqAHz6q/ZBhIM5N5GfqnUsP3cTIzUGgyGckUMX5YEDcEgbGUiMFWhGL5WCECPLzzrv9+i46dK/S5S0whxNsvgjbkmx3HYaxAcUWZFOvjstdFBvWt8DyrVAmDf7RLEFq8OElv1eoo6JzROS935wCryMRUSgP8lGhvBFcUXl9+52YB0Isa7bzI3ur/vncWoRoZLlLMSveFei6y8gGk32rqituouPivWfLgxlFPJdIvqQOhqZY7hMpbOQEXOZSWMssaibxAwejr2Slcq/aaX+cQ7wKiN0rXzo3esuj8RpnKDpbiAkO2NccMWZL17nLtbeWDU5P7CQobub1uUPRYp5dpLmkLWj6xQRWO3DNHQp9uYNkuxPx2EYxr/w+OiOXFHGiIXnpBMRqEYQdgCU8s3MtiTNcEmzG9vk8RKzc5bB6LcHKZhxXfs14dfhX37IvVFaMG5g1zi5hZHbFfLiKjQoZU4U2mnAgFq4uFh2QW47UNVk04bKtn8qN7nL+vhs8NozIm1PZXHFGB9mubpOuNwc5r4AlwK0STt28s01Yfd/aVG2aCRtU75uds5Qy/23kXaGAE="},{"type":"text","text":"To
+        count the r''s in \"strawberry\", I''ll go through each letter:\n\ns-t-**r**-a-w-b-e-**r**-**r**-y\n\nThere
+        are **3 r''s** in the word \"strawberry\"."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":47,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":216,"output_tokens_details":{"thinking_tokens":152},"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+    headers:
+      CF-RAY:
+      - a6e8b5a69de6e056-IAD
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 16:23:15 GMT
+      Server:
+      - cloudflare
+      Transfer-Encoding:
+      - chunked
+      X-Robots-Tag:
+      - none
+      accept-encoding:
+      - gzip, identity
+      anthropic-organization-id:
+      - f0359cd3-1168-4d3c-a0a2-1f408ba34a12
+      anthropic-ratelimit-input-tokens-limit:
+      - '5000000'
+      anthropic-ratelimit-input-tokens-remaining:
+      - '5000000'
+      anthropic-ratelimit-input-tokens-reset:
+      - '2026-12-23T16:23:14Z'
+      anthropic-ratelimit-output-tokens-limit:
+      - '1000000'
+      anthropic-ratelimit-output-tokens-remaining:
+      - '1000000'
+      anthropic-ratelimit-output-tokens-reset:
+      - '2026-12-23T16:23:15Z'
+      anthropic-ratelimit-requests-limit:
+      - '5000'
+      anthropic-ratelimit-requests-remaining:
+      - '4999'
+      anthropic-ratelimit-requests-reset:
+      - '2026-12-23T16:23:13Z'
+      anthropic-ratelimit-tokens-limit:
+      - '6000000'
+      anthropic-ratelimit-tokens-remaining:
+      - '6000000'
+      anthropic-ratelimit-tokens-reset:
+      - '2026-12-23T16:23:14Z'
+      anthropic-workspace-id:
+      - wrkspc_019LU3yzf3hsDYd6CME7YUEJ
+      cf-cache-status:
+      - DYNAMIC
+      content-length:
+      - '1925'
+      request-id:
+      - req_011CiJxzouNZM2FtfAW8qtjj
+      server-timing:
+      - x-originResponse;dur=1773
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      traceresponse:
+      - 00-0d6f3ddbf429ab44b5208bd7ce82719a-fcf416b7b4929edd-01
+      vary:
+      - Accept-Encoding
+    status:
+      code: 200
+      message: OK
+version: 1
