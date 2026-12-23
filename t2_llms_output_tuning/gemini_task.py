@@ -2,26 +2,39 @@ from t2_llms_output_tuning._clients.gemini_client import GeminiAIClient
 from t2_llms_output_tuning._main import run
 from commons.constants import GEMINI_FLASH_MODEL
 
+# Set to None to disable structured output and get a normal text reply.
+# Restore the TODO 5 schema from the comment under TODO 5 when you want JSON again.
+LANGUAGES_RESPONSE_SCHEMA = None
+
 # All parameters below must be passed inside generationConfig={...}
 
 # TODO 1: temperature — controls randomness. Range: 0.0-2.0, default: 1.0
 #  Lower = more deterministic, higher = more creative
 #  Query: "Give me a name for a coffee shop"
 #  Try: "temperature": 0.0 vs "temperature": 2.0, compare outputs
+#  Observed: both values returned categorized lists of coffee-shop names.
+#  Default thinking spent hundreds of thought tokens on this short prompt.
 
 # TODO 2: topP — nucleus sampling, keeps tokens within cumulative probability. Range: 0.0-1.0, default: 0.95
 #  Lower = fewer token choices, more focused output
 #  Query: "List 5 alternative uses for a paperclip"
 #  Try: "topP": 0.1 vs "topP": 0.95
+#  Observed: both values returned five paperclip uses.
 
 # TODO 3: topK — limits token selection to top K candidates. Default: 40
 #  Lower = fewer choices per token, more predictable
 #  Query: "Write a one-sentence story about a robot"
 #  Try: "topK": 1 vs "topK": 64
+#  Observed: topK=1 wrote about a maintenance robot sweeping empty hallways.
+#  topK=64 wrote about a rusted automaton tucking empty nursery beds.
 
 # TODO 4: maxOutputTokens — max number of tokens in the response. Required, default: 1024 (set in gemini_client.py)
 #  Query: "Explain quantum computing"
 #  Try: "maxOutputTokens": 50 vs "maxOutputTokens": 2048
+#  Observed: 50 finished with MAX_TOKENS. Default thinking used 47 thought tokens
+#  and the visible answer was empty.
+#  With thinkingBudget 0, 50 tokens returned a truncated visible paragraph.
+#  2048 finished with STOP and a full explanation.
 
 # TODO 5: responseMimeType + responseSchema — enforce structured output format
 #  responseMimeType: "text/plain" (default), "application/json", "text/x.enum"
@@ -29,16 +42,29 @@ from commons.constants import GEMINI_FLASH_MODEL
 #  Query: "List 3 programming languages with their year of creation"
 #  Try: "responseMimeType": "application/json",
 #       "responseSchema": {"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}, "year": {"type": "integer"}}}}
+#  Observed: [{"name": "Python", "year": 1991}, {"name": "Java", "year": 1995}, {"name": "C", "year": 1972}]
 
 # TODO 7: thinkingConfig — enables extended thinking (chain-of-thought). Requires thinkBudget param
 #  Model reasons step-by-step before answering
 #  Query: "How many r's are in the word strawberry?"
 #  Try: "thinkingConfig": {"thinkMode": "THINKING_MODE_ENABLED", "thinkBudget": 5000}
+#  Observed: the task-file names thinkMode and thinkBudget were rejected as unknown fields.
+#  The current API accepted thinkingConfig={"thinkingBudget": 5000}.
+#  That run answered 3 and usageMetadata.thoughtsTokenCount was 140.
+#  thinkingBudget 0 disabled extra thinking. includeThoughts=True put the thought
+#  text into the client reply, because the client joins every part's text.
+
+generation_config = {
+    "thinkingConfig": {"thinkingBudget": 5000},  # TODO 7: working field name is thinkingBudget
+    "maxOutputTokens": 8000,
+}
+if LANGUAGES_RESPONSE_SCHEMA is not None:
+    generation_config["responseMimeType"] = "application/json"  # TODO 5
+    generation_config["responseSchema"] = LANGUAGES_RESPONSE_SCHEMA
 
 run(
     client=GeminiAIClient(GEMINI_FLASH_MODEL),
     print_request=True, # Switch to False if you do not want to see the request in console
     print_only_content=False, # Switch to True if you want to see only content from response
-
-
+    generationConfig=generation_config,
 )
