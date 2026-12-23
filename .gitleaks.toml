@@ -1,0 +1,13 @@
+title = "gitleaks config"
+
+[extend]
+useDefault = true
+
+# .env is gitignored and must stay out of local scans so key values are never
+# printed. Cassette YAML is not listed here, so recorded HTTP traffic is scanned.
+[allowlist]
+description = "Ignore local environment files that must never be committed"
+paths = [
+  '''(?:^|/)\.env$''',
+  '''(?:^|/)\.env\..+$''',
+]

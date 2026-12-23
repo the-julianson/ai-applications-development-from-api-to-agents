@@ -1,6 +1,6 @@
 # Content Generation
 
-In this task, you will work with multimodal AI APIs to generate and process different types of content — images, speech, 
+In this task, you will work with multimodal AI APIs to generate and process different types of content — images, speech,
 and audio. The goal is to understand how to work with vision models, image generation models, speech-to-text, text-to-speech, and audio models.
 
 ---

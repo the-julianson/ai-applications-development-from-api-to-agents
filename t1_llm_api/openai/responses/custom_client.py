@@ -119,14 +119,14 @@ class CustomOpenAIResponsesClient(BaseOpenAIClient):
 
                     line = raw_line.decode("utf-8").rstrip("\r\n")
                     if line.startswith("event: "):
-                        current_event = line[len("event: "):].strip()
+                        current_event = line[len("event: ") :].strip()
                         continue
                     if not line.startswith("data: "):
                         if line == "":
                             current_event = None
                         continue
 
-                    data = line[len("data: "):]
+                    data = line[len("data: ") :]
                     if data == "[DONE]":
                         break
 

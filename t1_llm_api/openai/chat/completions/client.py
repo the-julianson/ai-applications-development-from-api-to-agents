@@ -19,7 +19,9 @@ class OpenAIClient(BaseOpenAIClient):
         Inherits all other attributes from BaseOpenAIClient.
     """
 
-    def __init__(self, endpoint: str, model_name: str, system_prompt: str, api_key: str):
+    def __init__(
+        self, endpoint: str, model_name: str, system_prompt: str, api_key: str
+    ):
         """
         Initialize the OpenAI Chat Completions client with SDK.
 

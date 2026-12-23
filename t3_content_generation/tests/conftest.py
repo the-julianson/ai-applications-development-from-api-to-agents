@@ -20,8 +20,8 @@ def _multipart_fields(body, content_type: str) -> list[tuple[str, bytes]]:
         if b"Content-Disposition" not in part:
             continue
         header, _, value = part.partition(b"\r\n\r\n")
-        name_match = re.search(br'name="([^"]+)"', header)
-        filename_match = re.search(br'filename="([^"]+)"', header)
+        name_match = re.search(rb'name="([^"]+)"', header)
+        filename_match = re.search(rb'filename="([^"]+)"', header)
         name = name_match.group(1).decode() if name_match else "field"
         filename = filename_match.group(1).decode() if filename_match else ""
         fields.append((f"{name}:{filename}", value.rstrip(b"\r\n-")))
@@ -83,7 +83,9 @@ def pytest_configure(config):
 
 
 def pytest_collection_modifyitems(config, items):
-    run_live = config.getoption("--run-live") or os.environ.get("RUN_LIVE_LLM_TESTS") == "1"
+    run_live = (
+        config.getoption("--run-live") or os.environ.get("RUN_LIVE_LLM_TESTS") == "1"
+    )
     if run_live:
         return
     skip_live = pytest.mark.skip(

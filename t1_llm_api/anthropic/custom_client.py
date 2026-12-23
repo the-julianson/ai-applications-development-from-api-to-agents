@@ -29,7 +29,9 @@ class CustomAnthropicAIClient(AIClient):
     def _max_tokens(self, kwargs: dict) -> int:
         return kwargs.get("max_tokens", 1024)
 
-    def _request_body(self, messages: list[Message], stream: bool, kwargs: dict) -> dict:
+    def _request_body(
+        self, messages: list[Message], stream: bool, kwargs: dict
+    ) -> dict:
         body = {
             "model": self._model_name,
             "max_tokens": self._max_tokens(kwargs),
@@ -122,14 +124,14 @@ class CustomAnthropicAIClient(AIClient):
 
                     line = raw_line.decode("utf-8").rstrip("\r\n")
                     if line.startswith("event: "):
-                        current_event = line[len("event: "):].strip()
+                        current_event = line[len("event: ") :].strip()
                         continue
                     if not line.startswith("data: "):
                         if line == "":
                             current_event = None
                         continue
 
-                    payload = json.loads(line[len("data: "):])
+                    payload = json.loads(line[len("data: ") :])
                     event_type = current_event or payload.get("type")
                     if event_type == "message_stop":
                         break

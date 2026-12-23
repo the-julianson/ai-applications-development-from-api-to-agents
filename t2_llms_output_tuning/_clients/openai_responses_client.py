@@ -9,7 +9,6 @@ from commons.models.role import Role
 
 
 class OpenAIResponsesClient(AIClient):
-
     def __init__(self, model_name: str):
         api_key = OPENAI_API_KEY
         if not api_key or api_key.strip() == "":
@@ -19,35 +18,29 @@ class OpenAIResponsesClient(AIClient):
             endpoint=OPENAI_RESPONSES_ENDPOINT,
             model_name=model_name,
             api_key=f"Bearer {api_key}",
-            api_key_header_name="Authorization"
+            api_key_header_name="Authorization",
         )
         self._client = OpenAI(api_key=api_key)
 
     def response(
-            self,
-            messages: list[Message],
-            print_request: bool,
-            print_only_content: bool,
-            **kwargs
+        self,
+        messages: list[Message],
+        print_request: bool,
+        print_only_content: bool,
+        **kwargs,
     ) -> Message:
         input_messages = [message.to_dict() for message in messages]
 
-        request_data = {
-            "model": self._model_name,
-            "input": input_messages,
-            **kwargs
-        }
+        request_data = {"model": self._model_name, "input": input_messages, **kwargs}
         if print_request:
             headers = {
                 "Authorization": self._api_key,
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
             }
             self._print_request(request_data, headers)
 
         api_response = self._client.responses.create(
-            model=self._model_name,
-            input=input_messages,
-            **kwargs
+            model=self._model_name, input=input_messages, **kwargs
         )
 
         content = api_response.output_text
