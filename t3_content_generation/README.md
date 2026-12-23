@@ -74,3 +74,23 @@ Explore Google's image generation capabilities using the Gemini API.
 ---
 
 **Congratulations 🎉 You can now generate and process images, speech, and audio with AI APIs!**
+
+---
+
+## Implementation notes
+
+- Speech-to-speech uses `gpt-audio`. The course model `gpt-4o-audio-preview` returned HTTP 404 on this API key, so the current audio chat model is used with the same request shape: `modalities=["text", "audio"]` and `audio={"voice": "ballad", "format": "mp3"}`.
+- Saved outputs from the recorded run are in [evidence/](evidence/).
+
+## Tests
+
+Cassette tests replay the recorded API calls, so a normal pytest run does not spend tokens again.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest
+```
+
+Live calls are skipped unless you pass `--run-live` or set `RUN_LIVE_LLM_TESTS=1`. The tests in this task use cassettes and do not need a live rerun.

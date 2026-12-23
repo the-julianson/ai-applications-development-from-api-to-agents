@@ -13,3 +13,10 @@ __pycache__/
 
 # OS
 .DS_Store
+
+# Task 3 runtime outputs (recorded copies live in t3_content_generation/evidence/)
+t3_content_generation/t2/smiling_catdog.png
+t3_content_generation/t2/logo_magic.png
+t3_content_generation/t4/speech.mp3
+t3_content_generation/t4/speech_nova.mp3
+t3_content_generation/t5/answer.mp3
