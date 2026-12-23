@@ -92,5 +92,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+Task 2 also has a test suite. Install its extra dependencies with `pip install -r requirements-dev.txt`, set `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, and `GEMINI_API_KEY`, then follow the test instructions in [t2_llms_output_tuning/README.md](t2_llms_output_tuning/README.md).
+
 ---
 

@@ -42,3 +42,87 @@ Open [gemini_task.py](gemini_task.py) and follow TODO 1–6:
 - `thinkingConfig` (extended thinking with budget)
 
 All parameters must be passed inside `generationConfig={...}`.
+
+The Gemini task file uses `thinkingConfig: {"thinkingBudget": 5000}`. The older names `thinkMode` and `thinkBudget` are rejected by the current API.
+
+---
+
+## Tests
+
+The tests live in [`tests/`](tests/). Most of them replay saved HTTP responses from [`tests/cassettes/`](tests/cassettes/), so a normal run does not call the provider APIs and does not spend tokens. A few tests are marked `live`. Those call the real APIs, spend tokens, and stay skipped unless you ask for them.
+
+### 1. Set up the environment
+
+From the repository root, with the virtual environment active:
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+The provider clients refuse to start when a key is missing, even for cassette replay. Set all three variables before running the tests:
+
+- `OPENAI_API_KEY`
+- `ANTHROPIC_API_KEY`
+- `GEMINI_API_KEY`
+
+You can copy [`.env.example`](../.env.example) to `.env` and fill in the values, or export the variables in your shell. Do not commit `.env` or paste keys into chat, logs, or pull requests.
+
+Cassette replay only needs the variables to be non-empty. Live tests need valid keys with available quota. Gemini's free tier is tightly rate-limited, so a live Gemini run can fail with HTTP 429 even when the key is valid.
+
+### 2. Run the default suite
+
+```bash
+pytest
+```
+
+This replays the recorded cassettes and skips every live test. You can also run one provider:
+
+```bash
+pytest t2_llms_output_tuning/tests/test_openai_chat_completions.py
+pytest t2_llms_output_tuning/tests/test_openai_responses.py
+pytest t2_llms_output_tuning/tests/test_anthropic.py
+pytest t2_llms_output_tuning/tests/test_gemini.py
+```
+
+Gemini cassette tests stay skipped until files exist in `tests/cassettes/test_gemini/`. After `GEMINI_API_KEY` is set and quota is available, record them once:
+
+```bash
+pytest t2_llms_output_tuning/tests/test_gemini.py --record-mode=once
+```
+
+Leave a pause between Gemini calls if the free-tier limit is 5 requests per minute.
+
+### 3. Run the live tests
+
+Live tests send real requests. They need valid API keys, and they spend tokens.
+
+```bash
+pytest --run-live
+```
+
+To run only the live tests:
+
+```bash
+pytest --run-live -m live
+```
+
+The same switch is available as an environment variable:
+
+```bash
+RUN_LIVE_LLM_TESTS=1 pytest
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:RUN_LIVE_LLM_TESTS="1"
+pytest
+```
+
+The live tests currently check:
+
+- Chat Completions: a higher `frequency_penalty` reduces repeated wording
+- Responses API: temperature `0.0` is more stable than `2.0`, and `previous_response_id` can recall a stored turn
+- Anthropic: temperature `0.0` is more stable than `1.0`
+
+Without `--run-live` or `RUN_LIVE_LLM_TESTS=1`, those tests are skipped on purpose.
