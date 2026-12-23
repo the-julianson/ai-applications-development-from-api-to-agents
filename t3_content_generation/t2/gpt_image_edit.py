@@ -1,36 +1,36 @@
 import base64
-from datetime import datetime
+from pathlib import Path
 
 import requests
 
 from commons.constants import OPENAI_API_KEY, OPENAI_HOST
 
-
 # https://developers.openai.com/api/reference/resources/images/methods/edit
-# ---
-# Request (multipart/form-data, NOT json):
-# curl -X POST "https://api.openai.com/v1/images/edits" \
-#     -H "Authorization: Bearer $OPENAI_API_KEY" \
-#     -F "model=gpt-image-1" \
-#     -F "image=@logo.png" \
-#     -F "prompt=Add magical sparkles and glowing aura around the logo"
-# Response:
-# {
-#   "created": 1699900000,
-#   "data": [
-#     {
-#       "b64_json": "Qt0n6ArYAEABGOhEoYgVAJFdt8jM79uW2DO..."
-#     }
-#   ]
-# }
 
-#TODO:
-# You need to edit an existing image with `gpt-image-2` model:
-#   - Take a local image (e.g. 'logo.png') and a prompt describing the edit
-#   - Send it to the OpenAI images edit API
-#   - Decode the returned base64 image and save it locally
-# ---
-# Hints:
-#   - Use /v1/images/edits endpoint
-#   - The request must be 'multipart/form-data' (NOT json) — pass the image as a file and the prompt/model as form fields
-#   - The edited image will be returned in base64 format
+TASK_DIR = Path(__file__).resolve().parent
+LOGO_PATH = TASK_DIR / "logo.png"
+OUTPUT_PATH = TASK_DIR / "logo_magic.png"
+IMAGE_MODEL = "gpt-image-2"
+EDIT_PROMPT = "Add magical sparkles, a soft glow, and a mystical aura around the logo."
+
+
+def edit_image(output_path: Path = OUTPUT_PATH) -> Path:
+    with LOGO_PATH.open("rb") as image_file:
+        response = requests.post(
+            url=f"{OPENAI_HOST}/v1/images/edits",
+            headers={"Authorization": f"Bearer {OPENAI_API_KEY}"},
+            data={"model": IMAGE_MODEL, "prompt": EDIT_PROMPT},
+            files={"image": ("logo.png", image_file, "image/png")},
+            timeout=180,
+        )
+    if response.status_code != 200:
+        raise Exception(f"HTTP {response.status_code}: {response.text}")
+
+    image_b64 = response.json()["data"][0]["b64_json"]
+    output_path.write_bytes(base64.b64decode(image_b64))
+    print(f"Saved edited image to {output_path}")
+    return output_path
+
+
+if __name__ == "__main__":
+    edit_image()

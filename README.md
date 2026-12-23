@@ -14,7 +14,7 @@
 
 ## About the Course
 
-This is a **Python course** focused on building AI-powered applications by working directly with APIs. 
+This is a **Python course** focused on building AI-powered applications by working directly with APIs.
 Instead of relying on tools like LangChain that abstract away the internals, we go straight to the API level. By the
 end, when you do use frameworks, you'll understand exactly what's happening under the hood.
 
@@ -92,7 +92,38 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Task 2 also has a test suite. Install its extra dependencies with `pip install -r requirements-dev.txt`, set `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, and `GEMINI_API_KEY`, then follow the test instructions in [t2_llms_output_tuning/README.md](t2_llms_output_tuning/README.md).
+Task 2 and Task 3 also have test suites. Install the extra dependencies with `pip install -r requirements-dev.txt`, set `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, and `GEMINI_API_KEY`, then follow the test instructions in [t2_llms_output_tuning/README.md](t2_llms_output_tuning/README.md) and [t3_content_generation/README.md](t3_content_generation/README.md).
 
 ---
 
+## Local checks
+
+Install the development tools, including pre-commit and Ruff:
+
+```bash
+pip install -r requirements-dev.txt
+pre-commit install
+```
+
+Run the git hooks on the whole repository:
+
+```bash
+pre-commit run --all-files
+```
+
+Run Ruff lint and format checks:
+
+```bash
+ruff check .
+ruff format --check .
+```
+
+Replay the cassette tests. This does not call the provider APIs:
+
+```bash
+pytest
+```
+
+Cassette replay still needs non-empty `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, and `GEMINI_API_KEY` values. Live tests stay skipped unless you pass `--run-live` or set `RUN_LIVE_LLM_TESTS=1`. Do not commit `.env` or paste key values into logs or pull requests.
+
+---

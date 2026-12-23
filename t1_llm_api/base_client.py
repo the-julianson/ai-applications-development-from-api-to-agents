@@ -18,7 +18,9 @@ class AIClient(ABC):
         _system_prompt (str): The system prompt that guides the AI's behavior.
     """
 
-    def __init__(self, endpoint: str, model_name: str, api_key: str, system_prompt: str):
+    def __init__(
+        self, endpoint: str, model_name: str, api_key: str, system_prompt: str
+    ):
         """
         Initialize the AI client with required configuration.
 

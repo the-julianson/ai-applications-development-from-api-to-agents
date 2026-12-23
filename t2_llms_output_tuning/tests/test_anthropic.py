@@ -184,7 +184,9 @@ def test_thinking_returns_thinking_block_and_answer(anthropic_client, capsys):
 
 @pytest.mark.vcr
 def test_thinking_requires_max_tokens_above_budget(anthropic_client):
-    with pytest.raises(Exception, match="max_tokens` must be greater than `thinking.budget_tokens"):
+    with pytest.raises(
+        Exception, match="max_tokens` must be greater than `thinking.budget_tokens"
+    ):
         anthropic_client.response(
             messages=[user_message(STRAWBERRY_PROMPT)],
             print_request=False,

@@ -129,4 +129,3 @@ class T12MCPClient:
         """Async context manager exit"""
         await self.close()
         return False
-

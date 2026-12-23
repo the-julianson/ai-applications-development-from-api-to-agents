@@ -42,6 +42,7 @@ class UserUpdate(BaseModel):
     salary: Optional[float] = None
     credit_card: Optional[UserCreate] = None
 
+
 class UserSearchRequest(BaseModel):
     name: Optional[str] = None
     email: Optional[str] = None

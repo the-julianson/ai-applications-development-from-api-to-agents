@@ -9,32 +9,31 @@ from commons.models.role import Role
 
 
 class AnthropicAIClient(AIClient):
-
     def __init__(self, model_name: str):
         super().__init__(
             endpoint=ANTHROPIC_ENDPOINT,
             model_name=model_name,
             api_key=ANTHROPIC_API_KEY,
-            api_key_header_name="x-api-key"
+            api_key_header_name="x-api-key",
         )
 
     def response(
-            self,
-            messages: list[Message],
-            print_request: bool,
-            print_only_content: bool,
-            **kwargs
+        self,
+        messages: list[Message],
+        print_request: bool,
+        print_only_content: bool,
+        **kwargs,
     ) -> Message:
         headers = {
             "x-api-key": self._api_key,
             "Content-Type": "application/json",
-            "anthropic-version": "2023-06-01"
+            "anthropic-version": "2023-06-01",
         }
         request_data = {
             "model": self._model_name,
             "max_tokens": kwargs.get("max_tokens", 1024),
             "messages": [message.to_dict() for message in messages],
-            **kwargs
+            **kwargs,
         }
         if print_request:
             self._print_request(request_data, headers)
@@ -45,7 +44,11 @@ class AnthropicAIClient(AIClient):
             data = response.json()
             content_blocks = data.get("content", [])
             if content_blocks:
-                content = "".join(block.get("text", "") for block in content_blocks if block.get("type") == "text")
+                content = "".join(
+                    block.get("text", "")
+                    for block in content_blocks
+                    if block.get("type") == "text"
+                )
                 print("" + "=" * 50 + " RESPONSE " + "=" * 50)
                 if print_only_content:
                     print(content)

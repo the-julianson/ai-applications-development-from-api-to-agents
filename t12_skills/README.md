@@ -139,7 +139,7 @@ Python Code Interpreter will provide only one tool:
 
 1. Implement all TODO in [custom/_skills/SKILL.md](custom/_skills/unit-converter/SKILL.md)
 2. Open [custom/tools/skills/read_skill_tool.py](custom/tools/skills/read_skill_tool.py) and implement all `TODO`
-3. Open [custom/tools/py_interpreter/python_code_interpreter_tool.py](custom/tools/py_interpreter/python_code_interpreter_tool.py) and implement all `TODO` 
+3. Open [custom/tools/py_interpreter/python_code_interpreter_tool.py](custom/tools/py_interpreter/python_code_interpreter_tool.py) and implement all `TODO`
 4. Open [custom/agent.py](custom/agent.py) and implement all `TODO`
 5. Open [custom/custom_app.py](custom/custom_app.py) and implement all `TODO`
 6. Make sure the MCP server is running, then run [custom/custom_app.py](custom/custom_app.py) and test it using the **Convertor** sample
