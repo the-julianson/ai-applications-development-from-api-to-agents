@@ -1,0 +1,89 @@
+interactions:
+- request:
+    body: '{"input":[{"role":"user","content":"List 5 alternative uses for a paperclip"}],"model":"gpt-5.6-terra","top_p":0.1}'
+    headers:
+      Authorization:
+      - REDACTED
+      accept:
+      - application/json
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '115'
+      content-type:
+      - application/json
+      host:
+      - api.openai.com
+      user-agent:
+      - OpenAI/Python 3.17.0
+      x-stainless-arch:
+      - x64
+      x-stainless-async:
+      - 'false'
+      x-stainless-lang:
+      - python
+      x-stainless-os:
+      - Linux
+      x-stainless-package-version:
+      - 3.17.0
+      x-stainless-read-timeout:
+      - '600'
+      x-stainless-retry-count:
+      - '0'
+      x-stainless-runtime:
+      - CPython
+      x-stainless-runtime-version:
+      - 3.12.3
+    method: POST
+    uri: https://api.openai.com/v1/responses
+  response:
+    body:
+      string: "{\n  \"error\": {\n    \"code\": \"unsupported_parameter\",\n    \"message\":
+        \"Unsupported parameter: 'top_p' is not supported with this model.\",\n    \"param\":
+        \"top_p\",\n    \"type\": \"invalid_request_error\"\n  }\n}"
+    headers:
+      access-control-expose-headers:
+      - X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6e89cb0dc1c7f60-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '198'
+      content-type:
+      - application/json
+      date:
+      - Wed, 23 Dec 2026 16:06:11 GMT
+      openai-organization:
+      - personal-njegu4
+      openai-processing-ms:
+      - '13'
+      openai-project:
+      - proj_XaEWgJaMiVmpOGy96GoVdSq8
+      openai-version:
+      - '2020-10-01'
+      server:
+      - cloudflare
+      set-cookie:
+      - __cf_bm=iyXioJlWPaO5WIpPEeESoHxzDwD_lXuRS8aDgp9r7BA-1798041971.3425636-1.0.1.1-8JSYlfaHLypeBNGlAmIy_kj.O.a6GZ8lyW5nWNT9sFXzKjI8cdLFyEP8M_AlyLEYUeGVbD6shlj6yhpmWfXosx6szp5pupt3klXwIFPJ.mqnhz5XqYae0vtQUJ7Ks8HA;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com;
+        Expires=Wed, 23 Dec 2026 16:36:11 GMT
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      x-content-type-options:
+      - nosniff
+      x-request-id:
+      - req_563f5b7a2176422cb8260c64576f81ad
+    http_version: HTTP/1.1
+    status:
+      code: 400
+      message: Bad Request
+version: 1

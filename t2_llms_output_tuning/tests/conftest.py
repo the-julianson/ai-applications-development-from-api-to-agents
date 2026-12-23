@@ -20,6 +20,7 @@ def vcr_config():
             ("authorization", "REDACTED"),
             ("Authorization", "REDACTED"),
             ("x-api-key", "REDACTED"),
+            ("X-Api-Key", "REDACTED"),
             ("x-goog-api-key", "REDACTED"),
         ],
         "match_on": ["method", "scheme", "host", "port", "path", "query", "body"],
@@ -75,8 +76,13 @@ def count_term(text: str, term: str) -> int:
 
 
 def printed_response_json(capsys) -> dict:
+    responses = printed_response_jsons(capsys)
+    return responses[0]
+
+
+def printed_response_jsons(capsys) -> list[dict]:
     output = capsys.readouterr().out
-    match = RESPONSE_JSON.search(output)
-    if not match:
+    matches = RESPONSE_JSON.findall(output)
+    if not matches:
         raise AssertionError("Client did not print a JSON response body")
-    return json.loads(match.group(1))
+    return [json.loads(match) for match in matches]
