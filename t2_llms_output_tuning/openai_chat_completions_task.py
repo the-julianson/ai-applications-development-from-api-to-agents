@@ -2,6 +2,10 @@ from t2_llms_output_tuning._clients.openai_chat_completions_client import OpenAI
 from t2_llms_output_tuning._main import run
 from commons.constants import OPENAI_TERRA_MODEL
 
+# Set to None to disable structured output and get a normal text reply.
+# Restore the TODO 6 schema from the comment under TODO 6 when you want JSON again.
+LANGUAGES_RESPONSE_FORMAT = None
+
 # TODO 1: n — number of completions to generate per request. Default: 1
 #  ⚠️ Note: NOT available in Responses API
 #  Query: "Give me a name for a coffee shop"
@@ -58,10 +62,15 @@ from commons.constants import OPENAI_TERRA_MODEL
 #  Query: "How many r's are in the word strawberry?"
 #  Try: reasoning_effort="low" vs reasoning_effort="high"
 
+run_kwargs = {
+    "reasoning_effort": "high",  # TODO 10: compare "low" vs "high"
+}
+if LANGUAGES_RESPONSE_FORMAT is not None:
+    run_kwargs["response_format"] = LANGUAGES_RESPONSE_FORMAT  # TODO 6
+
 run(
     client=OpenAIChatCompletionsClient(model_name=OPENAI_TERRA_MODEL),
     print_request=True, # Switch to False if you do not want to see the request in console
     print_only_content=False, # Switch to True if you want to see only content from response
-
-
+    **run_kwargs,
 )

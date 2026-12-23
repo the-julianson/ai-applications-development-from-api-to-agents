@@ -1,0 +1,135 @@
+interactions:
+- request:
+    body: '{"input":[{"role":"user","content":"Explain quantum computing"}],"max_output_tokens":50,"model":"gpt-5.6-terra"}'
+    headers:
+      Authorization:
+      - REDACTED
+      accept:
+      - application/json
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '112'
+      content-type:
+      - application/json
+      host:
+      - api.openai.com
+      user-agent:
+      - OpenAI/Python 3.17.0
+      x-stainless-arch:
+      - x64
+      x-stainless-async:
+      - 'false'
+      x-stainless-lang:
+      - python
+      x-stainless-os:
+      - Linux
+      x-stainless-package-version:
+      - 3.17.0
+      x-stainless-read-timeout:
+      - '600'
+      x-stainless-retry-count:
+      - '0'
+      x-stainless-runtime:
+      - CPython
+      x-stainless-runtime-version:
+      - 3.12.3
+    method: POST
+    uri: https://api.openai.com/v1/responses
+  response:
+    body:
+      string: "{\n  \"access_programs\": null,\n  \"background\": false,\n  \"billing\":
+        {\n    \"payer\": \"developer\"\n  },\n  \"completed_at\": null,\n  \"created_at\":
+        1798041971,\n  \"error\": null,\n  \"frequency_penalty\": 0.0,\n  \"id\":
+        \"resp_0deb865368b80df9006b2bf1738cd887d2b76d3dc52cf51e56\",\n  \"image\":
+        {\n    \"context_compression\": \"disabled\"\n  },\n  \"incomplete_details\":
+        {\n    \"reason\": \"max_output_tokens\"\n  },\n  \"input_transformations\":
+        [],\n  \"instructions\": null,\n  \"max_output_tokens\": 50,\n  \"max_tool_calls\":
+        null,\n  \"model\": \"gpt-5.6-terra\",\n  \"moderation\": null,\n  \"object\":
+        \"response\",\n  \"output\": [\n    {\n      \"content\": [],\n      \"encrypted_content\":
+        \"gAAAAABrK_F0EH-FuuG5L5B5KM284KGWkd9_tJueXsA0tGl7J0B5wzJElRUF_Vc4_vUlrM9sEHqaS9Tr9VZ2vtI7v5BqivlKF_DHjL7yk2y-ZcGlDM0gS1uNvx62-QCgSYWPOAILjz-x8TkL-FI6kxqRsRyc9jjcFTWzVm16rqn13PnclVbKa4Z54XVh_scP3Duyk1Yvvo1y_-eE6tLCJVZeZfFuuwzcj1sCDJl4n7FTTl2K6hvbfI0QCKKxIRdI9qwIKXo487yvbbH7ShaUN2hb6H6WSM2jWGSqagnwH27o3L-nCvwrG4Pr2cm1vXWMNQ94PhnZ2jkG70tuVbZNIblh51Jpe8quxy5TC9ognthGYhXd1y6eFDjv6sdQ-UCHLBNQbVIQIp1ZKxIpK7BA4STCcwfL_EW1qMlQhNzfyJu8DMS1xyOU4aO7ufYhtIBBV66NT90_rNVVV5zlca75gckqaxznxQXPYIwCUHoWq7WO2r7GJmWZizx0FZulL882hbeBaWV0sSjcEbmZHnCLmJ7UCBmt4r0xg48CLuQExWKbdWzIvVhS82rokeEZOkYo1PErB2-ouo98GY_r1ucPwk7jpIxCXX937mjTOQXLMZQSGfo7gF0HbhSBjmRQhyOaLCDic1AFJD9TjWcfxM8aJ2h1FOWBzTFxEjkIFYqQmtbgspF1FjTxg3a32x_Ka8Rqt6Ft1X3TmnSra1HJYWQE5TJlIweq79mrV_1MeWjxxK39eA7bOh2KUIzzFf1DYyNxMsK_hb-GFEHn8Ze6F_xcij180s02OoWpXU03-0UjZYT0HkywrM1T5ePNettE5Jtj6OQ1qx6yriczFOu-LQCqw0crk44fHsOTb7QxJmyyGSxKZ4PvJXeglu9Bes4nT-0nSeg7IIcQxTynBWxO3izeTUZn0BBm6wRr9FYOOF24fFR_E_TtsAJHrccDyp3r-smA8o7_RYt0Sz3qPgSsa9Jr8tKB7yhTgjyNc4-tSw89vYEmeBgajvE4gSzBHlI5c1q60MdZCYm7gAnvANIwztY6aQE3jzXqpLRH1xwFl_xuLeGFRfH1es9SztYFnIDU4pikZd8tvt1gwvRfi2DuNfsBzAupQXVDaanYjMPqFWCBoFNo6H-LE5mOOPjZigX66z-InqaOV0kOXDdbV2zUietFOVEJi6vyd7r8r3DHFEhmEgmW7OQFSOvZd2i1Nyl_D5gdCaEUrav1pndPFqnWFQvIXxY4mxU8MfyG0EbZdpVzvEax9xHsx0I51ue4uGwhDyt82BDO9kzS6IB6s9qFvAGHxoBE1Dz-hGpQ3dy1ossDoJ12IeJPXt9HqJvfbqLJYjbO9uSFqvmQqYIxodGfOhPrkicIxyFAmFzCxykvDIWG-W_6PdnDEa73M9LIK3fgbxEOWICpEDvMism_l9Z8r1SP3BJQE6G15wHwpYM09WxCcTiAVtPtnb3tT7gI36QVRCxCWZ_AbMREJi0gKZ1anO7pzm9J7vU_ySvdQxZyKhg1MCZkkdSoAfoarRByG_yn4ig4s87l5bM9MuCPF3WSWeXxTX6Fdmg72J4HSa_X7WVLUUYoy8udDFKnhP44-ZrSpMASAbxPW8_C_G-WfvUpgUFXkNtwrgi2IhXcLZ0xHlF9nq6s9m-4wuErW7Z-Mr2OVmZF2U8EXbHB5cvdaGaQ35ydV7OMtC4nB16A7zp9HnJKfaKCGnbmh2D8NNvgfgYefxJsnRz6ERoc6WSdBmgZ2CioYLWbT0GtpsPx6qbOqCdyRL2mDMQUJdiDKCM4t0FILpME5rQY7j4USS4w3cuoqBl-M8wMWLvTWTNsykhrotCXz4Do2iez6PdE09ogWjNNZdeL9bJnK7Z4adSNWNKpdzUzSDxLlMnoSsGKSv2a_7aPIDPgs5BxPU9nfUdQ80Ld_FEbe43vwpaq8REQcfFFZNGeQT5aC_QDa0rYP0Dwt3yhGO5ZKFCX1yMbZlh1OtGxW2PNZ4tMD_pVffd6CyA74m5dLkCyYFF_4X9H8IJQlSGPR0Q8YLkbJg7qj8iWG80p64MFr7v-sHrAfw_VAKjXQVGPd95j50MbPPZxCw13VhdYLTGdLffFkkD7rcbdqnXVqrRVq1CrDOsvzGZ58EYwlE2UffJhePzLHOOobuX_VnQnKGKrI08_2dt7anOIbcApszEAbRTNXjJsibrAv6I2u1GjqaBUexu5Lm3JBCGTdmdVnTQhTZhmwZTu_df3_sjnpPZ6S3r3j8kGl4lrXpIyvG2UJ3MlBeYIyW7a3TJHB3SgK9rvNhtRVLUHvb7OYKbBUEi5vFNnwED8sj4F7rcFTd6hdiyi4UNmrNFy8rQc2sbQo3YKLRNJuleOcxuFq-PJnp12i3ya9cPiB-W8lfonPuicC6JW13LcvUm05NPAkkPbdfFlzaa9GkEuvYu4VzckFAOIzJ94AO8lMKyS1Sjhz4qv_r_xUTtRS4AM5BMBf1tFArMxNYbxzOjsuKN1zWrOVK0AofaRJZ3vTg8TxaBWj49Ekj7p2--FOHPCdTx1ivC2kTBdk2cRHeATIZvqik5Zgyxy4F0v9D_RoHLZsR4Cu5khqzjnl5kE2tqX1DgIHEEpcWxOwhH8UfEbO7vOfl1N-gG6FzrRmsEHNIPEVWqo_qkPTwXyS6sUHHddVFLeC9GA_LNRUbRwwgjhwT4vx2fllADgQdF7jPAQTuhgOsSEO0xcwM8BvKkGlNU7GsNfcNVE2LPWpBb3uM1cZDjf_OsG_E-7Q6tJ5kH_HWWcqumD0h1jvpDFnwcDV5YUV0bzsxhV2EKHtfJw1lIuFpqsIjRqTIl09NiB0xNfmTR2dZRSMsrJCQ1LxStq95_YgOzYND7GHGxuE1nkm4MJAjPQwFQujdaWRSZ7OYoZCJBstn3U2CKUVjNrijxRs-2o1VBX1eT6BES2YTbPprABizQ=\",\n
+        \     \"id\": \"rs_0deb865368b80df9006b2bf17465ec87d2917f6e2a893b30f2\",\n
+        \     \"summary\": [],\n      \"type\": \"reasoning\"\n    },\n    {\n      \"content\":
+        [\n        {\n          \"annotations\": [],\n          \"logprobs\": [],\n
+        \         \"text\": \"Quantum computing is a type of\",\n          \"type\":
+        \"output_text\"\n        }\n      ],\n      \"id\": \"msg_0deb865368b80df9006b2bf17471f487d285ce987e350b0377\",\n
+        \     \"phase\": \"final_answer\",\n      \"role\": \"assistant\",\n      \"status\":
+        \"incomplete\",\n      \"type\": \"message\"\n    }\n  ],\n  \"parallel_tool_calls\":
+        true,\n  \"presence_penalty\": 0.0,\n  \"previous_response_id\": null,\n  \"prompt_cache_key\":
+        null,\n  \"prompt_cache_retention\": \"24h\",\n  \"reasoning\": {\n    \"context\":
+        \"all_turns\",\n    \"effort\": \"medium\",\n    \"mode\": \"standard\",\n
+        \   \"summary\": null\n  },\n  \"safety_identifier\": null,\n  \"service_tier\":
+        \"default\",\n  \"status\": \"incomplete\",\n  \"store\": true,\n  \"temperature\":
+        1.0,\n  \"text\": {\n    \"format\": {\n      \"type\": \"text\"\n    },\n
+        \   \"verbosity\": \"medium\"\n  },\n  \"tool_choice\": \"auto\",\n  \"tool_usage\":
+        {\n    \"image_gen\": {\n      \"input_tokens\": 0,\n      \"input_tokens_details\":
+        {\n        \"image_tokens\": 0,\n        \"text_tokens\": 0\n      },\n      \"output_tokens\":
+        0,\n      \"output_tokens_details\": {\n        \"image_tokens\": 0,\n        \"text_tokens\":
+        0\n      },\n      \"total_tokens\": 0\n    },\n    \"web_search\": {\n      \"num_requests\":
+        0\n    }\n  },\n  \"tools\": [],\n  \"top_logprobs\": 0,\n  \"top_p\": 0.98,\n
+        \ \"truncation\": \"disabled\",\n  \"usage\": {\n    \"input_tokens\": 9,\n
+        \   \"input_tokens_details\": {\n      \"cache_write_tokens\": 0,\n      \"cache_write_tokens_details\":
+        {\n        \"ttl_12h_tokens\": 0,\n        \"ttl_30m_tokens\": 0\n      },\n
+        \     \"cached_tokens\": 0\n    },\n    \"output_tokens\": 50,\n    \"output_tokens_details\":
+        {\n      \"reasoning_tokens\": 39\n    },\n    \"total_tokens\": 59\n  },\n
+        \ \"user\": null,\n  \"metadata\": {}\n}"
+    headers:
+      access-control-expose-headers:
+      - X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6e89cb1df48de83-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '5416'
+      content-type:
+      - application/json
+      date:
+      - Wed, 23 Dec 2026 16:06:12 GMT
+      openai-organization:
+      - personal-njegu4
+      openai-processing-ms:
+      - '1312'
+      openai-project:
+      - proj_XaEWgJaMiVmpOGy96GoVdSq8
+      openai-version:
+      - '2020-10-01'
+      server:
+      - cloudflare
+      set-cookie:
+      - __cf_bm=CREzdRrSYY0rowIKdnWn7_1zVEldV8vHsP9blhhJhl4-1798041971.491622-1.0.1.1-OBvogItsPS79pPXG0kTMo3ZTyXgBXw7lY2THSv6RAQZnDNINp2KJDZqBUBANuZsoWbLNZnSvgTEPzMO5Si_p0lM5MoDB.padM8JuWviIJ2MEBjMvEUynlaOBpyTnGSRt;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com;
+        Expires=Wed, 23 Dec 2026 16:36:12 GMT
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      x-content-type-options:
+      - nosniff
+      x-ratelimit-limit-requests:
+      - '5000'
+      x-ratelimit-limit-tokens:
+      - '1000000'
+      x-ratelimit-remaining-requests:
+      - '4999'
+      x-ratelimit-remaining-tokens:
+      - '1000000'
+      x-ratelimit-reset-requests:
+      - 12ms
+      x-ratelimit-reset-tokens:
+      - 0s
+      x-request-id:
+      - req_070f5350cf3f42fa9d1fedcfeffba302
+    http_version: HTTP/1.1
+    status:
+      code: 200
+      message: OK
+version: 1

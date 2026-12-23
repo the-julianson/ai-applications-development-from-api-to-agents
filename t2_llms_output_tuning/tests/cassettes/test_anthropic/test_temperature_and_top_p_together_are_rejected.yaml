@@ -1,0 +1,69 @@
+interactions:
+- request:
+    body: '{"model": "claude-haiku-4-5", "max_tokens": 1024, "messages": [{"role":
+      "user", "content": "Give me a name for a coffee shop"}], "temperature": 0.0,
+      "top_p": 0.9}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '162'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+      X-Api-Key:
+      - REDACTED
+      anthropic-version:
+      - '2023-06-01'
+    method: POST
+    uri: https://api.anthropic.com/v1/messages
+  response:
+    body:
+      string: '{"type":"error","error":{"type":"invalid_request_error","message":"`temperature`
+        and `top_p` cannot both be specified for this model. Please use only one."},"request_id":"req_011CiJxzXQSR1JB3vTVgKnWe"}'
+    headers:
+      CF-RAY:
+      - a6e8b58eaf338e40-IAD
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 16:23:09 GMT
+      Server:
+      - cloudflare
+      Transfer-Encoding:
+      - chunked
+      X-Robots-Tag:
+      - none
+      accept-encoding:
+      - gzip, identity
+      anthropic-organization-id:
+      - f0359cd3-1168-4d3c-a0a2-1f408ba34a12
+      anthropic-workspace-id:
+      - wrkspc_019LU3yzf3hsDYd6CME7YUEJ
+      cf-cache-status:
+      - DYNAMIC
+      request-id:
+      - req_011CiJxzXQSR1JB3vTVgKnWe
+      server-timing:
+      - x-originResponse;dur=50
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      traceresponse:
+      - 00-54aaffa3ee4ab4b4e80d7d2f9e9abe6b-fa38395d0ccb8765-01
+      vary:
+      - Accept-Encoding
+      x-should-retry:
+      - 'false'
+    status:
+      code: 400
+      message: Bad Request
+version: 1

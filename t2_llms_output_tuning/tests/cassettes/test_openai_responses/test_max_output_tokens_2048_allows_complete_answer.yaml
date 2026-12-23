@@ -1,0 +1,186 @@
+interactions:
+- request:
+    body: '{"input":[{"role":"user","content":"Explain quantum computing"}],"max_output_tokens":2048,"model":"gpt-5.6-terra"}'
+    headers:
+      Authorization:
+      - REDACTED
+      accept:
+      - application/json
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '114'
+      content-type:
+      - application/json
+      host:
+      - api.openai.com
+      user-agent:
+      - OpenAI/Python 3.17.0
+      x-stainless-arch:
+      - x64
+      x-stainless-async:
+      - 'false'
+      x-stainless-lang:
+      - python
+      x-stainless-os:
+      - Linux
+      x-stainless-package-version:
+      - 3.17.0
+      x-stainless-read-timeout:
+      - '600'
+      x-stainless-retry-count:
+      - '0'
+      x-stainless-runtime:
+      - CPython
+      x-stainless-runtime-version:
+      - 3.12.3
+    method: POST
+    uri: https://api.openai.com/v1/responses
+  response:
+    body:
+      string: "{\n  \"access_programs\": null,\n  \"background\": false,\n  \"billing\":
+        {\n    \"payer\": \"developer\"\n  },\n  \"completed_at\": 1798041985,\n  \"created_at\":
+        1798041973,\n  \"error\": null,\n  \"frequency_penalty\": 0.0,\n  \"id\":
+        \"resp_066b8b5ab654791c006b2bf175035c87d2a31f080a7e584fa7\",\n  \"image\":
+        {\n    \"context_compression\": \"disabled\"\n  },\n  \"incomplete_details\":
+        null,\n  \"input_transformations\": [],\n  \"instructions\": null,\n  \"max_output_tokens\":
+        2048,\n  \"max_tool_calls\": null,\n  \"model\": \"gpt-5.6-terra\",\n  \"moderation\":
+        null,\n  \"object\": \"response\",\n  \"output\": [\n    {\n      \"content\":
+        [],\n      \"encrypted_content\": \"gAAAAABrK_F2iDydmJd-N3M51gGBojY9stmaUimJ0UwqmjgtMyMhljTxWM4nnfAaiL4qK8xhu17cUO-fm6ulFubGaZGK-92CfC5tijB0gKbPA3XE0oJgbt704KKbC2xOMxVVh7Af6KxK-N8vM1J1PMYqbSGZsWd9JY4BQxWSNIrUO1CbbWT91Z-qT9HO7ISPrYeES__3BJz-WbE8jGBjmaoDxHCOsvDm1Rpjk14Cj44_Uz5Ds4wZsT-pqd05_9syBnO4fvvrsCBAJfPtzfoW25Kdnzfa1CGPoVNFeGENp86moVwZQ426thTPMqgmat38ImQvLGDAfo8agwiCa9CJG3yYL55Ne-GbNAang2GSxaWryQjxg7Vy0uY6cfI3hKRCJWIvgvENbr0SqGiAmYwX43ZyTfFORgXhFXj2dmRTaZQBRL56ipZ0vKqoqntKMbO0lQZOFhBt9AJDuHmSr8gZt5FxwQb_C0sEyO4m99HhgnYAfoqFORGQE-zmmgas6ki_Q3aLXKDQ7YE0kmcSfb7AoH17EmAHHKNTmPCPK1raH1r1AmqrGFdMqiLMxLQxMLmaK-9JKvGBjC98x1Ziz46VpVYrk13sJfPlfdFMKJ87Z8gNjLHsCDlosyVzztzkaZD9oyN5l7dRfrSUgvQVD-n0Bp2wnrdliOHhP2KLWFV0qmxzUdW87N-X52Sj0lOo3JDHhBOr7W3uhY3a4v1aD1UnDLpsW6YCYQMBFXmZXjcXdySzzZJzlZyYA6YU5-qlHL6ZL7HrYBJBuSGpUYQorvHhdn8o60GWx5QxhvAaVwJMqb-fnl5G4xS8wDyAT-bfdO5_8eK_sEfAIHWTDdUNefQgrf4j3RW6dJkQEo4O6NVrUooLsSOfL7Z_iyDtVw8bdSEPpd9Ml3hPJrvpInZAvs8HYEH2ty43TOCRwRi7sIP11qN9xIZQRubSTX7cpWYlQeoBb79AHPE5rUREuT-zl3MrKlIRo0p8QqwqPVM1zOye7dmmzzF87r9LinBxw0YvNotJTimkiT35IXrDv0cBGfPZqw09hYUARUx-6bSaEQ7CWZJ56gu_JIeW_h7Cs0mNoHU-AxpRZpUTcLlWgH3z5CL_ksx2-giXe3FG5Tm9ulYSK1L3FPQtg3IygYCh8iI4v8fhi9P14GEAM8WbikyAA7nQECV8sXkmwyzCcIEYpzR7SYdg0TIfuVo7Ws0paFLA4W48lnk94j2q669DOpKYvFxPXEAnvhMHWpgN8eRZ_YHvKqK1u46rvHASgtjilaWr1xVmsxhu_kyGTvyRgqOTQOzhWhMOdpR12fYXlMDpdhM6R2rex27k8ps66mTwxs-Wt3DpOpGQLF7-X747NRGMx4cXYSbiajr9b06O539yRg0dEpcXTvwRDtQQL3V3A14LZULc08W4leQ_z1D2QjshshEpkZrzmgfvjpnJ4gCBTxTL1pa1qibvlkClrXi3FZjlkW0AUEE_zVfkDA945uiSCYRTP_dIN7osqTQh7npvbdU861jgylWq7C54D9L8piwEpv3r02vmje9BvyLEfcu78fnLCwT-MhO_aPMrQXket52jSPUtzP6u5uWMdwB94Sw1R8sWjM2VxWZ5IIUw8sr5HYDgrAhlksIT5ryDL6H5VROX71Dy66a-39xqXo6Nm2Bj6qUdxVYYGp1oMX3LSPZTb3Qd3k3Kq6H3LyzlADkzlBwB3CPWf6JfqzijCsiFiHuTxczzviQH9buxMdvWT5fW-e95Z2xLyxDrXSqNSTXwJ6WXuhGWtE-MkvL25IasR8D7AvSWQbiquFTEKnhC9EDhouVldL1tWMpHSl3yTeNV6mqrH0jrfcO_9ZKS2Ccl23zsfqajTFS-CcuktA2fv0H4mLqUl7dUfDXmJ1WOAJuons-mUTlLUljbrnA-yBRLDnUKjd7Hh6x4eSQWLhSG3onZ1ANdla9yEoOt_QgXk_SzUhl6iY2PM_YC6r5KQURCagdYmHnRG5oavHvbOoCNCc_AjvLR7Sa71D2szoMB7oX6GhRPlTr1LwloFluotWB6K_DSi3iS5ZhWFoFseVOzX-rQt0EbGgYaSb5KbH5-HiiVv-fWz0rN0giDaQ_YzxyMg1p6_p5V3ayV_QRFd-jRQeNY_s3EFjA3PG09RzSP4z68AJraFx5ckB9wvSZ77hckprjnH2CxklMAVNqZFzIdKED0Eft_k9KgSjS7PwfxHBuwmExbxWcX_DDAEY5QVqo0jegFT4bduDdILJOEqPXBLbpJJkp8dnYyOgtq0uUVH_zxlnGtrDgx9PcKQBwLK2u3NACueBG6MNTOQ37fvAoETeAwoqr5BZhH1gct7hlxNoCZ6vdcwXJNnG66SSygr6OMlYQ02E_McqBkTvbgs0BD1uiJfX6x5sagxMMUdWngbwxBcUXpXrgkdzb3fRvqUmcBMGK-NbucsjUXKTo4Ux3fUPR5tiBf-1TgZENcLW4LF2iaNdhCZ4tzG1bXsAx1y_F1D50pecpPhYiKUtMGuoXcVMDAll2h4TzZEQkX8dDWQ2ei9lJbiPa7moLk6KE4bQBgKKyivt9r40I-1tnpTSG8owTt7IFripUQeP0Z65l-XZWb2x8IV1cUOwO6WRi_zDCzL5bQaw7237f5n-rwAw8v8O-7rTSvxYFCwjXtQRaoJICvxStA9mT8QvB0ptghY6PAFAfK7daQ-T5XcW2MDpa3vwFHLmVej3rottMFaj1guxodpHFxvt1GOsEtG18fNDBDDq5LhvJhxU4E58FUmZ4E2VQWntiAW1oSRPvxAPMtBYoOyJUvP1BKuKcb-DA7FF67xye6PQlgip7FMbeaxtak0pWnt1ZSNjiv7sbEtWkjkVjwOU7B1DnfUdtel29577CziQviEQHHq0hX7uEwzun3FNvnOaMWQopw-g3WVarmPVlD2uvHzzOkRFXDNdRdW8tjYkKfLf760bh5aCsy5J90mHHlRsdSv5wOsmo-5hKOop6QWPis4SBAJFohKMrhBdheXbpwfpuurMgKDlWJugCBG6Dc7hrKztmmxPVTJr1OWw==\",\n
+        \     \"id\": \"rs_066b8b5ab654791c006b2bf176489487d2a9ec0c31249004ef\",\n
+        \     \"summary\": [],\n      \"type\": \"reasoning\"\n    },\n    {\n      \"content\":
+        [\n        {\n          \"annotations\": [],\n          \"logprobs\": [],\n
+        \         \"text\": \"Quantum computing is a type of computing that uses the
+        rules of quantum physics to process information.\\n\\n## Classical computers\\n\\nOrdinary
+        computers use **bits**, which can be either:\\n\\n- `0`\\n- `1`\\n\\nEverything
+        from text and photos to programs is represented using large collections of
+        these bits.\\n\\n## Quantum computers\\n\\nQuantum computers use **quantum
+        bits**, or **qubits**.\\n\\nA qubit can be measured as `0` or `1`, but before
+        measurement it can exist in a quantum state that combines both possibilities.
+        This is called **superposition**.\\n\\nA useful\u2014but incomplete\u2014intuition
+        is that a normal bit is like a coin lying flat showing heads or tails, while
+        a qubit is like a spinning coin: until you look at it, it has properties associated
+        with both outcomes.\\n\\n## The key quantum effects\\n\\n### 1. Superposition\\n\\nA
+        qubit can represent a mixture of `0` and `1`. With multiple qubits, a quantum
+        system can describe many possible combinations at once.\\n\\nFor example,
+        3 classical bits hold one of 8 values at a time:\\n\\n`000`, `001`, `010`,
+        ..., `111`\\n\\nThree qubits can be placed into a state involving all 8 combinations.
+        However, this does **not** mean you can simply read all eight answers afterward:
+        measuring gives only one result. Quantum algorithms must be designed so that
+        the desired answer becomes much more likely to appear.\\n\\n### 2. Entanglement\\n\\nQubits
+        can become **entangled**, meaning their states are linked in ways that cannot
+        be explained by treating each qubit independently.\\n\\nFor example, two entangled
+        qubits might always produce matching results when measured, even though neither
+        had a fixed individual value beforehand. Entanglement lets quantum computers
+        represent and manipulate relationships among many possibilities very efficiently.\\n\\n###
+        3. Interference\\n\\nQuantum states behave somewhat like waves: they can reinforce
+        or cancel one another.\\n\\nQuantum algorithms use this to:\\n\\n- increase
+        the probability of correct answers\\n- decrease the probability of incorrect
+        answers\\n\\nThis interference is the main reason quantum computers can outperform
+        ordinary computers for certain specialized tasks.\\n\\n## What quantum computers
+        are good for\\n\\nQuantum computers are not automatically faster at everything.
+        They may be useful for particular kinds of problems, such as:\\n\\n- **Factoring
+        very large numbers**, which affects some forms of encryption\\n- **Simulating
+        molecules and materials**, useful for drug discovery, batteries, catalysts,
+        and chemistry\\n- **Searching or optimization** problems in some cases\\n-
+        **Solving certain mathematical and physics problems**\\n- **Machine learning
+        research**, though practical advantages are still uncertain\\n\\nExamples
+        of famous quantum algorithms include:\\n\\n- **Shor\u2019s algorithm**: can
+        factor large integers much faster than known classical methods, in principle.\\n-
+        **Grover\u2019s algorithm**: can speed up searching an unstructured list,
+        though only by a square-root improvement.\\n  \\n## Why they are difficult
+        to build\\n\\nQubits are extremely fragile. Heat, electromagnetic noise, vibration,
+        and interactions with the environment can destroy their quantum behavior.
+        This loss of quantum information is called **decoherence**.\\n\\nTo cope with
+        this, many quantum computers require:\\n\\n- temperatures near absolute zero\\n-
+        careful shielding from noise\\n- highly precise control systems\\n- quantum
+        error correction, which may require many physical qubits to make one reliable
+        logical qubit\\n\\n## Current state\\n\\nToday\u2019s quantum computers are
+        still early-stage and error-prone. They are not replacements for laptops,
+        servers, or classical supercomputers.\\n\\nThe likely future is **hybrid computing**:\\n\\n-
+        classical computers handle ordinary processing\\n- quantum processors are
+        used for a few specialized, difficult calculations\\n\\nIn short: quantum
+        computing uses superposition, entanglement, and interference to solve certain
+        problems in ways classical computers cannot efficiently imitate\u2014but it
+        is powerful only for specific tasks and remains technologically challenging.\",\n
+        \         \"type\": \"output_text\"\n        }\n      ],\n      \"id\": \"msg_066b8b5ab654791c006b2bf176548087d2b06fc6e0011a1862\",\n
+        \     \"phase\": \"final_answer\",\n      \"role\": \"assistant\",\n      \"status\":
+        \"completed\",\n      \"type\": \"message\"\n    }\n  ],\n  \"parallel_tool_calls\":
+        true,\n  \"presence_penalty\": 0.0,\n  \"previous_response_id\": null,\n  \"prompt_cache_key\":
+        null,\n  \"prompt_cache_retention\": \"24h\",\n  \"reasoning\": {\n    \"context\":
+        \"all_turns\",\n    \"effort\": \"medium\",\n    \"mode\": \"standard\",\n
+        \   \"summary\": null\n  },\n  \"safety_identifier\": null,\n  \"service_tier\":
+        \"default\",\n  \"status\": \"completed\",\n  \"store\": true,\n  \"temperature\":
+        1.0,\n  \"text\": {\n    \"format\": {\n      \"type\": \"text\"\n    },\n
+        \   \"verbosity\": \"medium\"\n  },\n  \"tool_choice\": \"auto\",\n  \"tool_usage\":
+        {\n    \"image_gen\": {\n      \"input_tokens\": 0,\n      \"input_tokens_details\":
+        {\n        \"image_tokens\": 0,\n        \"text_tokens\": 0\n      },\n      \"output_tokens\":
+        0,\n      \"output_tokens_details\": {\n        \"image_tokens\": 0,\n        \"text_tokens\":
+        0\n      },\n      \"total_tokens\": 0\n    },\n    \"web_search\": {\n      \"num_requests\":
+        0\n    }\n  },\n  \"tools\": [],\n  \"top_logprobs\": 0,\n  \"top_p\": 0.98,\n
+        \ \"truncation\": \"disabled\",\n  \"usage\": {\n    \"input_tokens\": 9,\n
+        \   \"input_tokens_details\": {\n      \"cache_write_tokens\": 0,\n      \"cache_write_tokens_details\":
+        {\n        \"ttl_12h_tokens\": 0,\n        \"ttl_30m_tokens\": 0\n      },\n
+        \     \"cached_tokens\": 0\n    },\n    \"output_tokens\": 830,\n    \"output_tokens_details\":
+        {\n      \"reasoning_tokens\": 48\n    },\n    \"total_tokens\": 839\n  },\n
+        \ \"user\": null,\n  \"metadata\": {}\n}"
+    headers:
+      access-control-expose-headers:
+      - X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6e89cbafddb69fa-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '9539'
+      content-type:
+      - application/json
+      date:
+      - Wed, 23 Dec 2026 16:06:25 GMT
+      openai-organization:
+      - personal-njegu4
+      openai-processing-ms:
+      - '12772'
+      openai-project:
+      - proj_XaEWgJaMiVmpOGy96GoVdSq8
+      openai-version:
+      - '2020-10-01'
+      server:
+      - cloudflare
+      set-cookie:
+      - __cf_bm=UylVlZ_ODvk36U3jq9jDAVZ1p5CfHluWhNf7QJtinSE-1798041972.9587402-1.0.1.1-gfWu81a_HQa6ab38NT.uWTRROgqbWdH5prLFG1eHYapKeNlnUrCJDfWLtyhL1Tx7nfg4fpe5OebL.l1ht8WEBZEW6X5N_GN4LYJ2Dy9bxJgotPK8cmoRehbzFbyH.pW9;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com;
+        Expires=Wed, 23 Dec 2026 16:36:25 GMT
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      transfer-encoding:
+      - chunked
+      x-content-type-options:
+      - nosniff
+      x-ratelimit-limit-requests:
+      - '5000'
+      x-ratelimit-limit-tokens:
+      - '1000000'
+      x-ratelimit-remaining-requests:
+      - '4999'
+      x-ratelimit-remaining-tokens:
+      - '999313'
+      x-ratelimit-reset-requests:
+      - 12ms
+      x-ratelimit-reset-tokens:
+      - 41ms
+      x-request-id:
+      - req_9f493916dd634797a9cb3ceca562cfb1
+    http_version: HTTP/1.1
+    status:
+      code: 200
+      message: OK
+version: 1

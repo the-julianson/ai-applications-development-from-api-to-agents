@@ -1,0 +1,138 @@
+interactions:
+- request:
+    body: '{"model": "gpt-5.6-terra", "messages": [{"role": "user", "content": "Write
+      a 1000-word essay about the history of coffee, from its origins to modern cafe
+      culture. Do not stop early."}], "max_completion_tokens": 500, "reasoning_effort":
+      "none"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Authorization:
+      - REDACTED
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '243'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.openai.com/v1/chat/completions
+  response:
+    body:
+      string: "{\n  \"id\": \"chatcmpl-EyI3FY3DJZ48K8aypdFfsjUphnhg5\",\n  \"object\":
+        \"chat.completion\",\n  \"created\": 1798037777,\n  \"model\": \"gpt-5.6-terra\",\n
+        \ \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\":
+        \"assistant\",\n        \"content\": \"Coffee is one of the world\u2019s most
+        widely consumed beverages, a daily ritual for millions of people and a commodity
+        that has shaped economies, cultures, and political histories. Its story stretches
+        from the highlands of East Africa to the coffeehouses of the Middle East,
+        the colonial plantations of the Americas, and the modern caf\xE9s of global
+        cities. More than just a drink, coffee has long been associated with conversation,
+        commerce, intellectual life, labor, and social connection.\\n\\nThe most famous
+        legend about coffee\u2019s origins comes from Ethiopia. According to tradition,
+        a goat herder named Kaldi noticed that his goats became unusually energetic
+        after eating red berries from a certain shrub. Curious, he tried the berries
+        himself and experienced a similar burst of alertness. A local monk or religious
+        leader, depending on the version of the story, eventually discovered that
+        a drink made from the berries could help people stay awake during long hours
+        of prayer. Although this tale cannot be verified, coffee plants are native
+        to Ethiopia, where the species Coffea arabica grew wild in the highland forests.\\n\\nBefore
+        coffee became a brewed beverage, people in East Africa may have consumed the
+        fruit in other ways. Some accounts suggest that coffee cherries were mixed
+        with fat to create energy-rich food balls, while others indicate that the
+        seeds were used in fermented drinks. The transition from eating or fermenting
+        coffee cherries to roasting and brewing the beans likely occurred across the
+        Red Sea in Yemen. By the fifteenth century, coffee had become an important
+        part of religious and social life in the Islamic world.\\n\\nYemen played
+        a central role in turning coffee into the beverage recognized today. Sufi
+        monks and other religious communities used coffee to remain awake during nighttime
+        devotions. The port city of Mocha became closely associated with the coffee
+        trade, giving rise to the term \u201Cmocha,\u201D though the modern meaning
+        of the word often refers to a chocolate-flavored coffee drink rather than
+        the historic Yemeni coffee. Yemeni growers cultivated coffee in terraced mountain
+        farms, and merchants exported beans through Red Sea trading networks to Egypt,
+        the Ottoman Empire, Persia, and beyond.\\n\\nBy the sixteenth century, coffeehouses
+        had begun appearing in major cities such as Cairo, Mecca, Damascus, and Constantinople,
+        now Istanbul. These establishments were known in Arabic as qahveh khaneh.
+        They quickly became important gathering places where people drank coffee,
+        listened to music, played games, discussed news, and debated religion and
+        politics. Coffeehouses were sometimes viewed with suspicion by authorities\",\n
+        \       \"refusal\": null,\n        \"annotations\": []\n      },\n      \"finish_reason\":
+        \"length\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 32,\n    \"completion_tokens\":
+        500,\n    \"total_tokens\": 532,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\":
+        0,\n      \"cache_write_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n
+        \   \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\":
+        0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\":
+        0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\":
+        null\n}\n"
+    headers:
+      CF-Cache-Status:
+      - DYNAMIC
+      CF-Ray:
+      - a6e8364af811989d-IAD
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 14:56:26 GMT
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      X-Content-Type-Options:
+      - nosniff
+      access-control-expose-headers:
+      - X-Request-ID
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      content-length:
+      - '3465'
+      openai-organization:
+      - personal-njegu4
+      openai-processing-ms:
+      - '9707'
+      openai-project:
+      - proj_XaEWgJaMiVmpOGy96GoVdSq8
+      openai-version:
+      - '2020-10-01'
+      set-cookie:
+      - __cf_bm=0SCFYuxjpqqk6NYKZkrk52RPPuJNv6m3LHEOwq8zUF4-1798037777.1150079-1.0.1.1-SBuFY1qarwwDoVvyDZYmIIUvz7PG66FSzEht2uhuG4sEjXNNLNXcuduN4pLaIK1V8VGHyj5jUZCjzyA023hLRBT304.h6uSpkO22OgakoZjsOyQI6kQWZjFQDIwLyigS;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com;
+        Expires=Wed, 23 Dec 2026 15:26:26 GMT
+      x-openai-proxy-wasm:
+      - v0.1
+      x-ratelimit-limit-requests:
+      - '5000'
+      x-ratelimit-limit-tokens:
+      - '1000000'
+      x-ratelimit-remaining-requests:
+      - '4999'
+      x-ratelimit-remaining-tokens:
+      - '999969'
+      x-ratelimit-reset-requests:
+      - 12ms
+      x-ratelimit-reset-tokens:
+      - 1ms
+      x-request-id:
+      - req_aa8dd92d0b6c4d4586b32602632a08e7
+      x-sd-band:
+      - '0'
+      x-sd-route-type:
+      - '1'
+      x-sd-routed-to:
+      - u4
+    status:
+      code: 200
+      message: OK
+version: 1

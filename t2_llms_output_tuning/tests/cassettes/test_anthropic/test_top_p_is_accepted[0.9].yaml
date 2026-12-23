@@ -1,0 +1,99 @@
+interactions:
+- request:
+    body: '{"model": "claude-haiku-4-5", "max_tokens": 1024, "messages": [{"role":
+      "user", "content": "List 5 alternative uses for a paperclip"}], "top_p": 0.9}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '149'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+      X-Api-Key:
+      - REDACTED
+      anthropic-version:
+      - '2023-06-01'
+    method: POST
+    uri: https://api.anthropic.com/v1/messages
+  response:
+    body:
+      string: '{"model":"claude-haiku-4-5-20251001","id":"msg_011CiJxzNXeL437Zf8yMpydV","type":"message","role":"assistant","content":[{"type":"text","text":"#
+        5 Alternative Uses for a Paperclip\n\n1. **Emergency bookmark** - Clip it
+        onto the page you''re reading to mark your spot without damaging the book.\n\n2.
+        **Phone stand** - Bend it into a small triangular prop to hold your phone
+        at a viewing angle on a desk.\n\n3. **Zipper pull replacement** - Attach it
+        to a broken zipper slider to create a makeshift handle you can grip.\n\n4.
+        **Plant tie** - Use it to gently secure climbing plants or vines to stakes
+        or trellises as they grow.\n\n5. **Jewelry untangler** - Straighten one end
+        and use it to work through tangled necklace knots or chains."}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":18,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":162,"service_tier":"standard","inference_geo":"not_available","speed":"standard"},"diagnostics":null}'
+    headers:
+      CF-RAY:
+      - a6e8b5816d94ba47-IAD
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 16:23:09 GMT
+      Server:
+      - cloudflare
+      Transfer-Encoding:
+      - chunked
+      X-Robots-Tag:
+      - none
+      accept-encoding:
+      - gzip, identity
+      anthropic-organization-id:
+      - f0359cd3-1168-4d3c-a0a2-1f408ba34a12
+      anthropic-ratelimit-input-tokens-limit:
+      - '5000000'
+      anthropic-ratelimit-input-tokens-remaining:
+      - '5000000'
+      anthropic-ratelimit-input-tokens-reset:
+      - '2026-12-23T16:23:07Z'
+      anthropic-ratelimit-output-tokens-limit:
+      - '1000000'
+      anthropic-ratelimit-output-tokens-remaining:
+      - '1000000'
+      anthropic-ratelimit-output-tokens-reset:
+      - '2026-12-23T16:23:09Z'
+      anthropic-ratelimit-requests-limit:
+      - '5000'
+      anthropic-ratelimit-requests-remaining:
+      - '4999'
+      anthropic-ratelimit-requests-reset:
+      - '2026-12-23T16:23:07Z'
+      anthropic-ratelimit-tokens-limit:
+      - '6000000'
+      anthropic-ratelimit-tokens-remaining:
+      - '6000000'
+      anthropic-ratelimit-tokens-reset:
+      - '2026-12-23T16:23:07Z'
+      anthropic-workspace-id:
+      - wrkspc_019LU3yzf3hsDYd6CME7YUEJ
+      cf-cache-status:
+      - DYNAMIC
+      content-length:
+      - '1105'
+      request-id:
+      - req_011CiJxzNNU9gp8o1tYzgSx1
+      server-timing:
+      - x-originResponse;dur=2024
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      traceresponse:
+      - 00-63d8ac4b8d8f69a77d38ea9759401e3e-dc186fdfa07c5fc1-01
+      vary:
+      - Accept-Encoding
+    status:
+      code: 200
+      message: OK
+version: 1

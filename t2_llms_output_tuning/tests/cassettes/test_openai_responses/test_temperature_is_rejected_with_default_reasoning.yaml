@@ -1,0 +1,90 @@
+interactions:
+- request:
+    body: '{"input":[{"role":"user","content":"Give me a name for a coffee shop"}],"model":"gpt-5.6-terra","temperature":0.0}'
+    headers:
+      Authorization:
+      - REDACTED
+      accept:
+      - application/json
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '114'
+      content-type:
+      - application/json
+      host:
+      - api.openai.com
+      user-agent:
+      - OpenAI/Python 3.17.0
+      x-stainless-arch:
+      - x64
+      x-stainless-async:
+      - 'false'
+      x-stainless-lang:
+      - python
+      x-stainless-os:
+      - Linux
+      x-stainless-package-version:
+      - 3.17.0
+      x-stainless-read-timeout:
+      - '600'
+      x-stainless-retry-count:
+      - '0'
+      x-stainless-runtime:
+      - CPython
+      x-stainless-runtime-version:
+      - 3.12.3
+    method: POST
+    uri: https://api.openai.com/v1/responses
+  response:
+    body:
+      string: "{\n  \"error\": {\n    \"code\": \"unsupported_parameter\",\n    \"message\":
+        \"Unsupported parameter: 'temperature' is not supported with this model.\",\n
+        \   \"param\": \"temperature\",\n    \"type\": \"invalid_request_error\"\n
+        \ }\n}"
+    headers:
+      access-control-expose-headers:
+      - X-Request-ID, Server-Timing-Total, X-OpenAI-Inference-Capacity-Reason
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      cf-cache-status:
+      - DYNAMIC
+      cf-ray:
+      - a6e89c808ea18ee2-IAD
+      connection:
+      - keep-alive
+      content-length:
+      - '210'
+      content-type:
+      - application/json
+      date:
+      - Wed, 23 Dec 2026 16:06:03 GMT
+      openai-organization:
+      - personal-njegu4
+      openai-processing-ms:
+      - '7'
+      openai-project:
+      - proj_XaEWgJaMiVmpOGy96GoVdSq8
+      openai-version:
+      - '2020-10-01'
+      server:
+      - cloudflare
+      set-cookie:
+      - __cf_bm=rbFTUU5nejTv81AlaM9D31ZiZfpdovzn0gPwNLsN57Q-1798041963.6096413-1.0.1.1-SiQPQmlBRFqx7Itvehzl3YPUXIS_sTLCdOc.GC_ZsNsd.Ox7fhy87bL9LG3.FJwa_b4Cr36c90McjeqdSsgISGSJ6s9kqIK0BmVmke8TtwZ_P_cjq_OVWFzTPAFTo6yi;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com;
+        Expires=Wed, 23 Dec 2026 16:36:03 GMT
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      x-content-type-options:
+      - nosniff
+      x-request-id:
+      - req_131593bc65a4468d8e7892f2cbc1ef9a
+    http_version: HTTP/1.1
+    status:
+      code: 400
+      message: Bad Request
+version: 1

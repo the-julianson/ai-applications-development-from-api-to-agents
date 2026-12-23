@@ -1,0 +1,113 @@
+interactions:
+- request:
+    body: '{"model": "gpt-4o", "messages": [{"role": "user", "content": "Write a paragraph
+      about the ocean"}], "presence_penalty": 1.5}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Authorization:
+      - REDACTED
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '124'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.openai.com/v1/chat/completions
+  response:
+    body:
+      string: "{\n  \"id\": \"chatcmpl-EyIfNpwIKlBrxIW3U9dWjqjGgh8R8\",\n  \"object\":
+        \"chat.completion\",\n  \"created\": 1798040141,\n  \"model\": \"gpt-4o-2024-08-06\",\n
+        \ \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\":
+        \"assistant\",\n        \"content\": \"The ocean, a vast and mysterious expanse,
+        covers over 70% of Earth's surface and is home to an unparalleled diversity
+        of life forms. It plays a crucial role in regulating the planet's climate
+        by absorbing carbon dioxide and distributing heat around the globe. The ocean's
+        depths remain largely unexplored, harboring uncharted ecosystems and species
+        that continue to intrigue scientists and explorers alike. Its rhythmic tides
+        and powerful currents shape coastlines and support intricate marine ecosystems,
+        from vibrant coral reefs teeming with life to the dark abyssal plains. The
+        ocean also sustains millions of people worldwide, providing food, livelihoods,
+        and inspiration, yet it faces mounting challenges from pollution, overfishing,
+        and the impacts of climate change. As we strive to understand its complexities
+        and preserve its health, the ocean remains both a source of wonder and a critical
+        component of Earth\u2019s environmental balance.\",\n        \"refusal\":
+        null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n
+        \     \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\":
+        13,\n    \"completion_tokens\": 173,\n    \"total_tokens\": 186,\n    \"prompt_tokens_details\":
+        {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\":
+        {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\":
+        0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\":
+        \"default\",\n  \"system_fingerprint\": \"fp_80af543338\"\n}\n"
+    headers:
+      CF-Cache-Status:
+      - DYNAMIC
+      CF-Ray:
+      - a6e87004fabfe5fe-IAD
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 15:35:45 GMT
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      X-Content-Type-Options:
+      - nosniff
+      access-control-expose-headers:
+      - X-Request-ID
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      content-length:
+      - '1749'
+      openai-organization:
+      - personal-njegu4
+      openai-processing-ms:
+      - '3800'
+      openai-project:
+      - proj_XaEWgJaMiVmpOGy96GoVdSq8
+      openai-version:
+      - '2020-10-01'
+      set-cookie:
+      - __cf_bm=RhT1MUzgkm9x1VBcdH4jKi0g0TdHr8R7NEiz4p2tF.c-1798040141.5910902-1.0.1.1-NvLa34u8BI8uNmp64hepCJbiDG0XhteVAUJysuL9_LyfwkU126KQk4eS0saqRP9XfLAZ.lJNK5a0cCqfQG0c3gN8JGbJmkCfsSN5PTYuUmsTAlaEoCswDsgpXkpL3Sna;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com;
+        Expires=Wed, 23 Dec 2026 16:05:45 GMT
+      x-openai-proxy-wasm:
+      - v0.1
+      x-ratelimit-limit-requests:
+      - '5000'
+      x-ratelimit-limit-tokens:
+      - '450000'
+      x-ratelimit-remaining-requests:
+      - '4999'
+      x-ratelimit-remaining-tokens:
+      - '449989'
+      x-ratelimit-reset-requests:
+      - 12ms
+      x-ratelimit-reset-tokens:
+      - 1ms
+      x-request-id:
+      - req_13f7a36838f7457caf80c4daa2d824ef
+      x-sd-band:
+      - '0'
+      x-sd-route-type:
+      - '1'
+      x-sd-routed-to:
+      - u17
+    status:
+      code: 200
+      message: OK
+version: 1

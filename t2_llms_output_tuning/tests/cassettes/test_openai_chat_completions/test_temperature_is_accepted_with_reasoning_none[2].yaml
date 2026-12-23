@@ -1,0 +1,109 @@
+interactions:
+- request:
+    body: '{"model": "gpt-5.6-terra", "messages": [{"role": "user", "content": "Why
+      white is white?"}], "temperature": 2.0, "reasoning_effort": "none"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Authorization:
+      - REDACTED
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '140'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: POST
+    uri: https://api.openai.com/v1/chat/completions
+  response:
+    body:
+      string: "{\n  \"id\": \"chatcmpl-EyH1gCHUmyAwUcdrGVxkdEnmy4sLC\",\n  \"object\":
+        \"chat.completion\",\n  \"created\": 1798033836,\n  \"model\": \"gpt-5.6-terra\",\n
+        \ \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\":
+        \"assistant\",\n        \"content\": \"White appears white because it reflects
+        or scatters most visible wavelengths of light roughly equally.\\n\\n- Sunlight
+        and many lamps contain many colors mixed together.\\n- A white surface, like
+        paper or snow, does not strongly absorb one color more than another.\\n- The
+        reflected light therefore still contains a balanced mix of red, green, and
+        blue wavelengths.\\n- Your eyes and brain interpret that balanced mixture
+        as white.\\n\\nObjects look colored when they absorb some wavelengths and
+        reflect others\u2014for example, a red apple reflects more red light while
+        absorbing much of the green and blue.\",\n        \"refusal\": null,\n        \"annotations\":
+        []\n      },\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\":
+        {\n    \"prompt_tokens\": 11,\n    \"completion_tokens\": 113,\n    \"total_tokens\":
+        124,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"cache_write_tokens\":
+        0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\":
+        {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\":
+        0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\":
+        \"default\",\n  \"system_fingerprint\": null\n}\n"
+    headers:
+      CF-Cache-Status:
+      - DYNAMIC
+      CF-Ray:
+      - a6e7d6128a9c6a06-IAD
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 13:50:39 GMT
+      Server:
+      - cloudflare
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      X-Content-Type-Options:
+      - nosniff
+      access-control-expose-headers:
+      - X-Request-ID
+      - CF-Ray
+      - CF-Ray
+      alt-svc:
+      - h3=":443"; ma=86400
+      content-length:
+      - '1394'
+      openai-organization:
+      - personal-njegu4
+      openai-processing-ms:
+      - '3471'
+      openai-project:
+      - proj_XaEWgJaMiVmpOGy96GoVdSq8
+      openai-version:
+      - '2020-10-01'
+      set-cookie:
+      - __cf_bm=08lVJkhIDc8Fk73MWm6g.BNbqA4TBkq2NoRc2ykDmRM-1798033835.926558-1.0.1.1-hVJYdJD7gllE1SUk29S2EUXF1Oq07maaXnB9oawL18V225JgdsbfcWW3yMKBxvXE.Q3skb.fAQoq49eJbx3ztY0o_8n7Eo2LXV0K8FHZBmgsLM_RZhP_BtziPe6.JNQ_;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.openai.com;
+        Expires=Wed, 23 Dec 2026 14:20:39 GMT
+      x-openai-proxy-wasm:
+      - v0.1
+      x-ratelimit-limit-requests:
+      - '5000'
+      x-ratelimit-limit-tokens:
+      - '1000000'
+      x-ratelimit-remaining-requests:
+      - '4999'
+      x-ratelimit-remaining-tokens:
+      - '999993'
+      x-ratelimit-reset-requests:
+      - 12ms
+      x-ratelimit-reset-tokens:
+      - 0s
+      x-request-id:
+      - req_2d5b21dbf2d3485db51c9ce55e283ac1
+      x-sd-band:
+      - '0'
+      x-sd-route-type:
+      - '1'
+      x-sd-routed-to:
+      - u18
+    status:
+      code: 200
+      message: OK
+version: 1
