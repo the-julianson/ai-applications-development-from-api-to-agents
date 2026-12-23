@@ -1,0 +1,96 @@
+interactions:
+- request:
+    body: '{"model": "claude-haiku-4-5", "max_tokens": 1024, "messages": [{"role":
+      "user", "content": "Give me a name for a coffee shop"}], "temperature": 0.0}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '148'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+      X-Api-Key:
+      - REDACTED
+      anthropic-version:
+      - '2023-06-01'
+    method: POST
+    uri: https://api.anthropic.com/v1/messages
+  response:
+    body:
+      string: "{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_011CiJxyxyYrNPPzHRGx3bWX\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"#
+        The Daily Grind\\n\\nA classic name that's warm, approachable, and immediately
+        tells customers what you're about. It works for any coffee shop style\u2014from
+        cozy neighborhood spot to modern caf\xE9.\\n\\nOther options if you want something
+        different:\\n- **Brew Haven**\\n- **The Roasted Bean**\\n- **Common Grounds**\\n-
+        **Rise & Shine**\\n- **Espresso Yourself**\\n\\nWhat vibe are you going for?\"}],\"container\":null,\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":15,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":105,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\",\"speed\":\"standard\"},\"diagnostics\":null}"
+    headers:
+      CF-RAY:
+      - a6e8b55e69066c63-IAD
+      Connection:
+      - keep-alive
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 23 Dec 2026 16:23:03 GMT
+      Server:
+      - cloudflare
+      Transfer-Encoding:
+      - chunked
+      X-Robots-Tag:
+      - none
+      accept-encoding:
+      - gzip, identity
+      anthropic-organization-id:
+      - f0359cd3-1168-4d3c-a0a2-1f408ba34a12
+      anthropic-ratelimit-input-tokens-limit:
+      - '5000000'
+      anthropic-ratelimit-input-tokens-remaining:
+      - '5000000'
+      anthropic-ratelimit-input-tokens-reset:
+      - '2026-12-23T16:23:02Z'
+      anthropic-ratelimit-output-tokens-limit:
+      - '1000000'
+      anthropic-ratelimit-output-tokens-remaining:
+      - '1000000'
+      anthropic-ratelimit-output-tokens-reset:
+      - '2026-12-23T16:23:03Z'
+      anthropic-ratelimit-requests-limit:
+      - '5000'
+      anthropic-ratelimit-requests-remaining:
+      - '4999'
+      anthropic-ratelimit-requests-reset:
+      - '2026-12-23T16:23:02Z'
+      anthropic-ratelimit-tokens-limit:
+      - '6000000'
+      anthropic-ratelimit-tokens-remaining:
+      - '6000000'
+      anthropic-ratelimit-tokens-reset:
+      - '2026-12-23T16:23:02Z'
+      anthropic-workspace-id:
+      - wrkspc_019LU3yzf3hsDYd6CME7YUEJ
+      cf-cache-status:
+      - DYNAMIC
+      content-length:
+      - '899'
+      request-id:
+      - req_011CiJxyxZzNuAUPzscFxMTt
+      server-timing:
+      - x-originResponse;dur=1534
+      strict-transport-security:
+      - max-age=31536000; includeSubDomains; preload
+      traceresponse:
+      - 00-ccd4c7934d28be0da4695c69d57ef05d-56c66ac05550acec-01
+      vary:
+      - Accept-Encoding
+    status:
+      code: 200
+      message: OK
+version: 1
