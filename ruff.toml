@@ -5,7 +5,6 @@ target-version = "py311"
 # Later tasks still ship starter scaffolding: unused imports and TODO
 # placeholders such as an undefined `app`. Leave those exercise files unchanged.
 extend-exclude = [
-  "t4_rag_fundamentals",
   "t5_rag_advanced",
   "t6_grounding",
   "t7_guardrails",
