@@ -15,6 +15,9 @@ __pycache__/
 # OS
 .DS_Store
 
+# Task 4 local FAISS index built from the microwave manual
+t4_rag_fundamentals/microwave_faiss_index/
+
 # Task 3 runtime outputs (recorded copies live in t3_content_generation/evidence/)
 t3_content_generation/t2/smiling_catdog.png
 t3_content_generation/t2/logo_magic.png
