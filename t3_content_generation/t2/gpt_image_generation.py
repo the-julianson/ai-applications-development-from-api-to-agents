@@ -1,36 +1,30 @@
 import base64
-from datetime import datetime
+from pathlib import Path
 
 from commons.constants import OPENAI_HOST
 from t3_content_generation._openai_client import OpenAIClientT3
 
-
 # https://developers.openai.com/api/reference/resources/images/methods/generate
-# ---
-# Request:
-# curl -X POST "https://api.openai.com/v1/images/generations" \
-#     -H "Authorization: Bearer $OPENAI_API_KEY" \
-#     -H "Content-type: application/json" \
-#     -d '{
-#         "model": "gpt-image-2",
-#         "prompt": "smiling catdog."
-#     }'
-# Response:
-# {
-#   "created": 1699900000,
-#   "data": [
-#     {
-#       "b64_json": Qt0n6ArYAEABGOhEoYgVAJFdt8jM79uW2DO...,
-#     }
-#   ]
-# }
 
-#TODO:
-# You need to create some images with `gpt-image-2` model:
-#   - Generate an image with 'Smiling catdog'
-#   - Decode and save it locally
-# ---
-# Hints:
-#   - Use OpenAIClientT3 to connect to OpenAI API
-#   - Use /v1/images/generations endpoint
-#   - The image will be returned in base64 format
+TASK_DIR = Path(__file__).resolve().parent
+OUTPUT_PATH = TASK_DIR / "smiling_catdog.png"
+IMAGE_MODEL = "gpt-image-2"
+IMAGE_PROMPT = "Smiling catdog"
+
+
+def generate_image(output_path: Path = OUTPUT_PATH) -> Path:
+    client = OpenAIClientT3(f"{OPENAI_HOST}/v1/images/generations")
+    response = client.call(
+        print_request=True,
+        print_response=False,
+        model=IMAGE_MODEL,
+        prompt=IMAGE_PROMPT,
+    )
+    image_b64 = response["data"][0]["b64_json"]
+    output_path.write_bytes(base64.b64decode(image_b64))
+    print(f"Saved generated image to {output_path}")
+    return output_path
+
+
+if __name__ == "__main__":
+    generate_image()
