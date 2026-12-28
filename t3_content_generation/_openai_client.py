@@ -7,7 +7,6 @@ from commons.constants import OPENAI_API_KEY
 
 
 class OpenAIClientT3:
-
     def __init__(self, endpoint: str):
         api_key = OPENAI_API_KEY
         if not api_key:
@@ -16,11 +15,8 @@ class OpenAIClientT3:
         self._api_key = "Bearer " + api_key
         self._endpoint = endpoint
 
-    def call(self, print_request = True, print_response = True, **kwargs) -> dict[str, Any]:
-        headers = {
-            "Authorization": self._api_key,
-            "Content-Type": "application/json"
-        }
+    def call(self, print_request=True, print_response=True, **kwargs) -> dict[str, Any]:
+        headers = {"Authorization": self._api_key, "Content-Type": "application/json"}
 
         if print_request:
             print(json.dumps(kwargs, indent=2))

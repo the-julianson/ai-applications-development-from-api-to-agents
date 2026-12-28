@@ -14,7 +14,9 @@ class BaseOpenAIClient(AIClient, ABC):
         Inherits all attributes from AIClient.
     """
 
-    def __init__(self, endpoint: str, model_name: str, system_prompt: str, api_key: str):
+    def __init__(
+        self, endpoint: str, model_name: str, system_prompt: str, api_key: str
+    ):
         """
         Initialize the OpenAI client with Bearer token authentication.
 

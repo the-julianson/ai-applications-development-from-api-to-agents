@@ -45,7 +45,9 @@ def pytest_configure(config):
 
 
 def pytest_collection_modifyitems(config, items):
-    run_live = config.getoption("--run-live") or os.environ.get("RUN_LIVE_LLM_TESTS") == "1"
+    run_live = (
+        config.getoption("--run-live") or os.environ.get("RUN_LIVE_LLM_TESTS") == "1"
+    )
     if run_live:
         return
     skip_live = pytest.mark.skip(

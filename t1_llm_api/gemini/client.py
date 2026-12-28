@@ -18,7 +18,9 @@ class GeminiAIClient(AIClient):
         Inherits all other attributes from AIClient.
     """
 
-    def __init__(self, endpoint: str, model_name: str, api_key: str, system_prompt: str):
+    def __init__(
+        self, endpoint: str, model_name: str, api_key: str, system_prompt: str
+    ):
         """
         Initialize the Gemini client with SDK.
 
@@ -40,10 +42,12 @@ class GeminiAIClient(AIClient):
         contents: list[dict] = []
         for message in messages:
             role = "model" if message.role == Role.ASSISTANT else message.role.value
-            contents.append({
-                "role": role,
-                "parts": [{"text": message.content}],
-            })
+            contents.append(
+                {
+                    "role": role,
+                    "parts": [{"text": message.content}],
+                }
+            )
         return contents
 
     def _config(self, kwargs: dict) -> types.GenerateContentConfig:

@@ -30,7 +30,7 @@ Service.
 2. Open [_server.py](mcp_server/_server.py) and implement all ***TODO***
 3. Open [http_server.py](mcp_server/http_server.py) and **Run** it
 
-<details> 
+<details>
 <summary><b>OPTIONAL: Work with HTTP MCP server in Postman</b></summary>
 
 ![postman_http.gif](postman_http.gif)
@@ -72,7 +72,7 @@ Service.
     ```
 3. Run application [app.py](agent/app.py) and test that it is connecting to STDIO MCP Server and works properly
 
-<details> 
+<details>
 <summary><b>Connecting Your STDIO MCP Server to Claude Desktop</b></summary>
 
 This uses your `stdio_server.py` entry point — simplest and most reliable for local development.
@@ -115,7 +115,7 @@ Open the file (create it if it doesn't exist) and add your server:
   On Windows: `"C:\\Users\\you\\project\\.venv\\Scripts\\python.exe"`
 
 
-<details> 
+<details>
 <summary><b>Sample how it is done on my Mac:</b></summary>
 
 ```json
@@ -143,14 +143,14 @@ Fully quit and reopen Claude Desktop. While reopen Claude can ask access to proj
 
 </details>
 
-<details> 
+<details>
 <summary><b>Play in Postman with your STDIO MCP Server</b></summary>
 
 Configuration is the same as you have for Claude 👆
 
 ![postman_stdio.gif](postman_stdio.gif)
 
-</details> 
+</details>
 
 
 ### 2. Play with STDIO MCP Servers from docker images:

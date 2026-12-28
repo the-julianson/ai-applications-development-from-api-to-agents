@@ -50,7 +50,7 @@ Complete the implementation in [app.py](app.py) by filling in all the TODO secti
 > `k`: Number of relevant chunks to retrieve
 
 > `score`: Similarity threshold for chunk relevance
- 
+
 >`chunk_size`: Size of document chunks
 
 >`chunk_overlap`: Overlap between chunks

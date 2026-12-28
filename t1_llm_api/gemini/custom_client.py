@@ -26,10 +26,12 @@ class CustomGeminiAIClient(AIClient):
         contents: list[dict] = []
         for message in messages:
             role = "model" if message.role == Role.ASSISTANT else message.role.value
-            contents.append({
-                "role": role,
-                "parts": [{"text": message.content}],
-            })
+            contents.append(
+                {
+                    "role": role,
+                    "parts": [{"text": message.content}],
+                }
+            )
         return contents
 
     def _request_body(self, messages: list[Message], kwargs: dict) -> dict:
@@ -122,7 +124,7 @@ class CustomGeminiAIClient(AIClient):
                     if not line.startswith("data: "):
                         continue
 
-                    payload = json.loads(line[len("data: "):])
+                    payload = json.loads(line[len("data: ") :])
                     text = self._extract_text(payload)
                     if text:
                         print(text, end="", flush=True)

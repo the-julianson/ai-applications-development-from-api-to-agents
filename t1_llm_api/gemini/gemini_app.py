@@ -1,7 +1,12 @@
 import asyncio
 
 from t1_llm_api.base_app import start
-from commons.constants import GEMINI_ENDPOINT, GEMINI_API_KEY, DEFAULT_SYSTEM_PROMPT, GEMINI_FLASH_MODEL
+from commons.constants import (
+    GEMINI_ENDPOINT,
+    GEMINI_API_KEY,
+    DEFAULT_SYSTEM_PROMPT,
+    GEMINI_FLASH_MODEL,
+)
 from t1_llm_api.gemini.client import GeminiAIClient
 from t1_llm_api.gemini.custom_client import CustomGeminiAIClient
 
@@ -18,6 +23,4 @@ gemini_custom_client = CustomGeminiAIClient(
     system_prompt=DEFAULT_SYSTEM_PROMPT,
 )
 
-asyncio.run(
-    start(True, gemini_custom_client)
-)
+asyncio.run(start(True, gemini_custom_client))

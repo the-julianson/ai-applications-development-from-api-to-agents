@@ -55,7 +55,9 @@ LANGUAGES_RESPONSE_SCHEMA = None
 #  text into the client reply, because the client joins every part's text.
 
 generation_config = {
-    "thinkingConfig": {"thinkingBudget": 5000},  # TODO 7: working field name is thinkingBudget
+    "thinkingConfig": {
+        "thinkingBudget": 5000
+    },  # TODO 7: working field name is thinkingBudget
     "maxOutputTokens": 8000,
 }
 if LANGUAGES_RESPONSE_SCHEMA is not None:
@@ -64,7 +66,7 @@ if LANGUAGES_RESPONSE_SCHEMA is not None:
 
 run(
     client=GeminiAIClient(GEMINI_FLASH_MODEL),
-    print_request=True, # Switch to False if you do not want to see the request in console
-    print_only_content=False, # Switch to True if you want to see only content from response
+    print_request=True,  # Switch to False if you do not want to see the request in console
+    print_only_content=False,  # Switch to True if you want to see only content from response
     generationConfig=generation_config,
 )

@@ -9,7 +9,6 @@ from commons.models.role import Role
 
 
 class OpenAIChatCompletionsClient(AIClient):
-
     def __init__(self, model_name: str):
         api_key = OPENAI_API_KEY
         if not api_key or api_key.strip() == "":
@@ -19,24 +18,21 @@ class OpenAIChatCompletionsClient(AIClient):
             endpoint=OPENAI_CHAT_COMPLETIONS_ENDPOINT,
             model_name=model_name,
             api_key=f"Bearer {api_key}",
-            api_key_header_name="Authorization"
+            api_key_header_name="Authorization",
         )
 
     def response(
-            self,
-            messages: list[Message],
-            print_request: bool,
-            print_only_content: bool,
-            **kwargs
+        self,
+        messages: list[Message],
+        print_request: bool,
+        print_only_content: bool,
+        **kwargs,
     ) -> Message:
-        headers = {
-            "Authorization": self._api_key,
-            "Content-Type": "application/json"
-        }
+        headers = {"Authorization": self._api_key, "Content-Type": "application/json"}
         request_data = {
             "model": self._model_name,
             "messages": [message.to_dict() for message in messages],
-            **kwargs
+            **kwargs,
         }
         if print_request:
             self._print_request(request_data, headers)

@@ -18,7 +18,9 @@ class AnthropicAIClient(AIClient):
         Inherits all other attributes from AIClient.
     """
 
-    def __init__(self, endpoint: str, model_name: str, api_key: str, system_prompt: str):
+    def __init__(
+        self, endpoint: str, model_name: str, api_key: str, system_prompt: str
+    ):
         """
         Initialize the Anthropic client with SDK.
 
@@ -66,7 +68,9 @@ class AnthropicAIClient(AIClient):
             messages=self._build_messages(messages),
         )
         content = "".join(
-            block.text for block in result.content if getattr(block, "type", None) == "text"
+            block.text
+            for block in result.content
+            if getattr(block, "type", None) == "text"
         )
         print(content)
         return Message(role=Role.ASSISTANT, content=content)

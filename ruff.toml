@@ -1,0 +1,21 @@
+# Ruff 0.16+ enables a large default rule set. Pin the long-standing small
+# default set so lint stays limited to pyflakes plus a narrow pycodestyle slice.
+target-version = "py311"
+
+# Later tasks still ship starter scaffolding: unused imports and TODO
+# placeholders such as an undefined `app`. Leave those exercise files unchanged.
+extend-exclude = [
+  "t4_rag_fundamentals",
+  "t5_rag_advanced",
+  "t6_grounding",
+  "t7_guardrails",
+  "t8_agent",
+  "t9_mcp_fundamentals",
+  "t10_mcp_advanced",
+  "t11_mcp_auth",
+  "t12_skills",
+  "t13_final_task",
+]
+
+[lint]
+select = ["E4", "E7", "E9", "F"]

@@ -58,7 +58,7 @@ if LANGUAGES_OUTPUT_CONFIG is not None:
 
 run(
     client=AnthropicAIClient(ANTHROPIC_HAIKU_MODEL),
-    print_request=True, # Switch to False if you do not want to see the request in console
-    print_only_content=False, # Switch to True if you want to see only content from response
+    print_request=True,  # Switch to False if you do not want to see the request in console
+    print_only_content=False,  # Switch to True if you want to see only content from response
     **run_kwargs,
 )

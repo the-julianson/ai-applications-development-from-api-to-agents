@@ -195,9 +195,9 @@ The server listens on **`http://localhost:8008/mcp`**.
 <details>
 <summary><b>Testing with Postman</b></summary>
 
-| Parameter                 | Value                                                                |  
+| Parameter                 | Value                                                                |
 |---------------------------|----------------------------------------------------------------------|
-| URL                       | http://localhost:8008/mcp                                            | 
+| URL                       | http://localhost:8008/mcp                                            |
 | Authorization > Auth Type | OAuth 2.0                                                            |
 | Grant type                | PKCE                                                                 |
 | Callback URL              | http://localhost:9999/callback                                       |

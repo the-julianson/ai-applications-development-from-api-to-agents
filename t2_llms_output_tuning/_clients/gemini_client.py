@@ -9,27 +9,23 @@ from commons.models.role import Role
 
 
 class GeminiAIClient(AIClient):
-
     def __init__(self, model_name: str):
         super().__init__(
             endpoint=GEMINI_ENDPOINT,
             model_name=model_name,
             api_key=GEMINI_API_KEY,
-            api_key_header_name="x-goog-api-key"
+            api_key_header_name="x-goog-api-key",
         )
 
     def response(
-            self,
-            messages: list[Message],
-            print_request: bool,
-            print_only_content: bool,
-            **kwargs
+        self,
+        messages: list[Message],
+        print_request: bool,
+        print_only_content: bool,
+        **kwargs,
     ) -> Message:
         url = f"{self._endpoint}/{self._model_name}:generateContent"
-        headers = {
-            "Content-Type": "application/json",
-            "x-goog-api-key": self._api_key
-        }
+        headers = {"Content-Type": "application/json", "x-goog-api-key": self._api_key}
         generation_config = kwargs.get("generationConfig", {})
         generation_config.setdefault("maxOutputTokens", 1024)
         request_data = {
@@ -66,8 +62,5 @@ class GeminiAIClient(AIClient):
     def _to_gemini_contents(messages: list[Message]) -> list[dict]:
         contents = []
         for msg in messages:
-            contents.append({
-                "role": msg.role.value,
-                "parts": [{"text": msg.content}]
-            })
+            contents.append({"role": msg.role.value, "parts": [{"text": msg.content}]})
         return contents

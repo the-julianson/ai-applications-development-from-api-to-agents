@@ -1,7 +1,7 @@
 # Work with AI APIs
 
-In this task, you will work with APIs from different AI vendors. The goal is to understand how to make calls to 
-different models, how to parse responses, how to work with streaming, and how these features work under the hood in the 
+In this task, you will work with APIs from different AI vendors. The goal is to understand how to make calls to
+different models, how to parse responses, how to work with streaming, and how these features work under the hood in the
 libraries we commonly use.
 
 ---

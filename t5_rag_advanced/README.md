@@ -117,11 +117,11 @@ These experiments are designed to deepen your understanding of vector databases 
 2. In `app.py`, find the `text_processor.search(...)` call and change `dimensions=384` to `dimensions=385`
 3. Run the application again, skip loading context (answer `n`), and enter any query
 
-<details> 
+<details>
 <summary><b>Expected result</b></summary>
 
 PgVector will raise an error because the stored vectors have 384 dimensions while the query vector has 385,
-dimensions must match exactly for similarity search to work. This shows that a vector database is not just a key-value store; 
+dimensions must match exactly for similarity search to work. This shows that a vector database is not just a key-value store;
 the dimensionality of the data is part of the schema.
 
 </details>
@@ -197,11 +197,11 @@ embeddings_client = EmbeddingsClient(
 
 Answer `n` when asked to load context, then enter a query.
 
-<details> 
+<details>
 <summary><b>Expected result</b></summary>
 
-Even though both models produce 384-dimensional vectors, the similarity search will return poor or irrelevant results. 
-`text-embedding-3-small` and ollama `nomic-embed-text` encode text into completely different vector spaces, comparing 
+Even though both models produce 384-dimensional vectors, the similarity search will return poor or irrelevant results.
+`text-embedding-3-small` and ollama `nomic-embed-text` encode text into completely different vector spaces, comparing
 their outputs is geometrically meaningless. This demonstrates why **embedding model consistency between indexing and querying is critical** in every RAG system.
 
 </details>
