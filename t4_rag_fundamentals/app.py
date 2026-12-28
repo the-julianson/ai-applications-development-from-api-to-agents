@@ -1,17 +1,20 @@
+import argparse
 import os
+from typing import Protocol
 
 from langchain_community.document_loaders import TextLoader
 from langchain_community.vectorstores import FAISS
+from langchain_core.embeddings import Embeddings
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_core.vectorstores import VectorStore
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from pydantic import SecretStr
 
-from commons.constants import (
-    OPENAI_API_KEY,
-    OPENAI_EMBEDDINGS_MODEL,
-    OPENAI_TERRA_MODEL,
+from t4_rag_fundamentals.providers import (
+    CHAT_PROVIDERS,
+    EMBEDDINGS_PROVIDERS,
+    ProviderSelection,
+    create_rag_clients,
+    index_dir_for,
 )
 
 _TASK_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -40,10 +43,36 @@ _USER_PROMPT = """##RAG CONTEXT:
 {query}"""
 
 
+class ChatClient(Protocol):
+    def invoke(self, messages: list) -> object: ...
+
+
+def message_text(content: object) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for block in content:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict) and block.get("type") == "text":
+                parts.append(str(block.get("text", "")))
+            elif hasattr(block, "text"):
+                parts.append(str(block.text))
+        return "".join(parts)
+    return str(content)
+
+
 class MicrowaveRAG:
-    def __init__(self, embeddings: OpenAIEmbeddings, llm_client: ChatOpenAI):
+    def __init__(
+        self,
+        embeddings: Embeddings,
+        llm_client: ChatClient,
+        index_dir: str | None = None,
+    ):
         self.llm_client = llm_client
         self.embeddings = embeddings
+        self.index_dir = index_dir or _INDEX_DIR
         self.vectorstore = self._setup_vectorstore()
 
     def _setup_vectorstore(self) -> VectorStore:
@@ -54,10 +83,10 @@ class MicrowaveRAG:
         """
         print("Initializing Microwave Manual RAG System...")
 
-        if os.path.exists(_INDEX_DIR):
-            print(f"Loading existing FAISS index from {_INDEX_DIR}")
+        if os.path.exists(self.index_dir):
+            print(f"Loading existing FAISS index from {self.index_dir}")
             return FAISS.load_local(
-                folder_path=_INDEX_DIR,
+                folder_path=self.index_dir,
                 embeddings=self.embeddings,
                 allow_dangerous_deserialization=True,
             )
@@ -86,8 +115,8 @@ class MicrowaveRAG:
 
         print("Creating embeddings and FAISS index...")
         vectorstore = FAISS.from_documents(chunks, self.embeddings)
-        vectorstore.save_local(_INDEX_DIR)
-        print(f"Saved FAISS index to {_INDEX_DIR}")
+        vectorstore.save_local(self.index_dir)
+        print(f"Saved FAISS index to {self.index_dir}")
         return vectorstore
 
     def retrieve_context(self, query: str, k: int = 4, score=0.3):
@@ -148,11 +177,7 @@ class MicrowaveRAG:
             HumanMessage(content=augmented_prompt),
         ]
         response = self.llm_client.invoke(messages)
-        answer = (
-            response.content
-            if isinstance(response.content, str)
-            else str(response.content)
-        )
+        answer = message_text(getattr(response, "content", response))
         print(f"{answer}\n{'=' * 100}")
         return answer
 
@@ -179,18 +204,55 @@ def main(rag: MicrowaveRAG):
         rag.generate_answer(augmented_prompt)
 
 
-if __name__ == "__main__":
-    main(
-        MicrowaveRAG(
-            embeddings=OpenAIEmbeddings(
-                model=OPENAI_EMBEDDINGS_MODEL,
-                api_key=SecretStr(OPENAI_API_KEY),
-            ),
-            llm_client=ChatOpenAI(
-                temperature=0.0,
-                reasoning_effort="none",
-                model=OPENAI_TERRA_MODEL,
-                api_key=SecretStr(OPENAI_API_KEY),
-            ),
-        )
+def parse_args(argv: list[str] | None = None) -> ProviderSelection:
+    parser = argparse.ArgumentParser(
+        description="Microwave manual RAG assistant with selectable providers.",
     )
+    parser.add_argument(
+        "--embeddings-provider",
+        default="openai",
+        choices=EMBEDDINGS_PROVIDERS,
+        help="Embeddings provider used to build and search the FAISS index.",
+    )
+    parser.add_argument(
+        "--embeddings-model",
+        default=None,
+        help="Optional embeddings model override for the selected provider.",
+    )
+    parser.add_argument(
+        "--chat-provider",
+        default="openai",
+        choices=CHAT_PROVIDERS,
+        help="Chat provider used to generate the grounded answer.",
+    )
+    parser.add_argument(
+        "--chat-model",
+        default=None,
+        help="Optional chat model override for the selected provider.",
+    )
+    args = parser.parse_args(argv)
+    return ProviderSelection(
+        embeddings_provider=args.embeddings_provider,
+        embeddings_model=args.embeddings_model,
+        chat_provider=args.chat_provider,
+        chat_model=args.chat_model,
+    )
+
+
+def build_rag(selection: ProviderSelection) -> MicrowaveRAG:
+    embeddings, llm_client = create_rag_clients(selection)
+    return MicrowaveRAG(
+        embeddings=embeddings,
+        llm_client=llm_client,
+        index_dir=index_dir_for(_INDEX_DIR, selection),
+    )
+
+
+if __name__ == "__main__":
+    selection = parse_args()
+    print(
+        "Providers: "
+        f"embeddings={selection.embeddings_provider}/{selection.resolved_embeddings_model()}, "
+        f"chat={selection.chat_provider}/{selection.resolved_chat_model()}"
+    )
+    main(build_rag(selection))

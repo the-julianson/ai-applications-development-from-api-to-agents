@@ -69,6 +69,16 @@ Complete the implementation in [app.py](app.py) by filling in all the TODO secti
 - Configure the chat completion client
 - Initialize the RAG system with proper parameters
 
+The default providers remain OpenAI for embeddings and chat. The backend can also select Voyage embeddings or Anthropic chat:
+
+```bash
+python t4_rag_fundamentals/app.py
+python t4_rag_fundamentals/app.py --chat-provider anthropic
+python t4_rag_fundamentals/app.py --embeddings-provider voyage --chat-provider anthropic
+```
+
+Each embeddings provider keeps its own FAISS index folder, because vectors from different embedding models are not comparable.
+
 ---
 
 ## Testing Your Implementation
