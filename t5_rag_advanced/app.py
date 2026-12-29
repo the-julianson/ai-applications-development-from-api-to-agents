@@ -1,3 +1,5 @@
+import os
+
 from commons.constants import (
     OPENAI_API_KEY,
     OPENAI_EMBEDDINGS_ENDPOINT,
@@ -41,6 +43,9 @@ DB_CONFIG = {
     "user": "postgres",
     "password": "postgres",
 }
+_TASK_DIR = os.path.dirname(os.path.abspath(__file__))
+_MANUAL_PATH = os.path.join(_TASK_DIR, "embeddings", "microwave_manual.txt")
+_DIMENSIONS = 384
 
 
 def create_embeddings_client() -> EmbeddingsClient:
@@ -68,15 +73,67 @@ def create_text_processor(
     )
 
 
-# TODO:
-# Create method that will run console chat with such steps:
-# - get user input from console
-# - retrieve context
-# - perform augmentation
-# - perform generation
-# - it should run in `while` loop (since it is console chat)
+def run_console_chat(
+    text_processor: TextProcessor,
+    completion_client: ChatCompletionClient,
+) -> None:
+    print("Microwave RAG Assistant")
+    print("=" * 100)
+
+    load_context = input("\nLoad context to VectorDB (y/n)? > ").strip()
+    if load_context.lower() in {"y", "yes"}:
+        text_processor.process_text_file(
+            file_name=_MANUAL_PATH,
+            chunk_size=300,
+            overlap=40,
+            dimensions=_DIMENSIONS,
+            truncate_table=True,
+        )
+        print("=" * 100)
+
+    conversation = Conversation()
+    conversation.add_message(Message(Role.SYSTEM, SYSTEM_PROMPT))
+
+    while True:
+        user_request = input("\n> ").strip()
+        if user_request.lower() in {"quit", "exit"}:
+            print("Goodbye")
+            break
+        if not user_request:
+            continue
+
+        print(f"{'=' * 100}\nSTEP 1: RETRIEVAL\n{'-' * 100}")
+        context_chunks = text_processor.search(
+            search_mode=SearchMode.COSINE_DISTANCE,
+            user_request=user_request,
+            top_k=5,
+            score_threshold=0.5,
+            dimensions=_DIMENSIONS,
+        )
+
+        print(f"\n{'=' * 100}\nSTEP 2: AUGMENTATION\n{'-' * 100}")
+        augmented_prompt = USER_PROMPT.format(
+            context="\n\n".join(context_chunks),
+            query=user_request,
+        )
+        conversation.add_message(Message(Role.USER, augmented_prompt))
+        print(f"Prompt:\n{augmented_prompt}")
+
+        print(f"\n{'=' * 100}\nSTEP 3: GENERATION\n{'-' * 100}")
+        ai_message = completion_client.get_completion(conversation.get_messages())
+        conversation.add_message(ai_message)
+        print(f"RESPONSE:\n{ai_message.content}")
+        print("=" * 100)
 
 
-# TODO:
-#  PAY ATTENTION THAT YOU NEED TO RUN Postgres DB ON THE 5433 WITH PGVECTOR EXTENSION!
-#  RUN docker-compose.yml
+def main() -> None:
+    embeddings_client = create_embeddings_client()
+    completion_client = create_chat_client()
+    text_processor = create_text_processor(embeddings_client)
+    run_console_chat(text_processor, completion_client)
+
+
+# Run Postgres with pgvector on port 5433 before starting the chat:
+#   cd t5_rag_advanced && docker compose up -d
+if __name__ == "__main__":
+    main()
