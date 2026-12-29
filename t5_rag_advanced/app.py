@@ -46,6 +46,9 @@ DB_CONFIG = {
 _TASK_DIR = os.path.dirname(os.path.abspath(__file__))
 _MANUAL_PATH = os.path.join(_TASK_DIR, "embeddings", "microwave_manual.txt")
 _DIMENSIONS = 384
+_DEFAULT_CHUNK_SIZE = 300
+_DEFAULT_OVERLAP = 40
+_MIN_CHUNK_SIZE = 10
 
 
 def create_embeddings_client() -> EmbeddingsClient:
@@ -73,6 +76,71 @@ def create_text_processor(
     )
 
 
+def parse_int(raw: str) -> int:
+    try:
+        return int(raw)
+    except ValueError as exc:
+        raise ValueError("Please enter a whole number.") from exc
+
+
+def validate_chunk_size(chunk_size: int) -> None:
+    if chunk_size < _MIN_CHUNK_SIZE:
+        raise ValueError(f"Chunk size must be at least {_MIN_CHUNK_SIZE}.")
+
+
+def validate_overlap(overlap: int, chunk_size: int) -> None:
+    if overlap < 0:
+        raise ValueError("Overlap must be at least 0.")
+    if overlap >= chunk_size:
+        raise ValueError("Chunk size must be greater than overlap.")
+
+
+def prompt_int(label: str, default: int) -> int:
+    while True:
+        raw = input(f"{label} [{default}]? > ").strip()
+        if raw == "":
+            return default
+        try:
+            return parse_int(raw)
+        except ValueError as exc:
+            print(exc)
+
+
+def prompt_chunk_params(chunk_size: int, overlap: int) -> tuple[int, int]:
+    while True:
+        new_chunk_size = prompt_int("Chunk size", chunk_size)
+        try:
+            validate_chunk_size(new_chunk_size)
+        except ValueError as exc:
+            print(exc)
+            continue
+
+        while True:
+            new_overlap = prompt_int("Overlap", overlap)
+            try:
+                validate_overlap(new_overlap, new_chunk_size)
+            except ValueError as exc:
+                print(exc)
+                continue
+            return new_chunk_size, new_overlap
+
+
+def load_manual(
+    text_processor: TextProcessor,
+    chunk_size: int,
+    overlap: int,
+) -> None:
+    text_processor.process_text_file(
+        file_name=_MANUAL_PATH,
+        chunk_size=chunk_size,
+        overlap=overlap,
+        dimensions=_DIMENSIONS,
+        truncate_table=True,
+    )
+    print(f"Loaded manual with chunk_size={chunk_size}, overlap={overlap}.")
+    print("=" * 100)
+
+
 def run_console_chat(
     text_processor: TextProcessor,
     completion_client: ChatCompletionClient,
@@ -80,16 +148,17 @@ def run_console_chat(
     print("Microwave RAG Assistant")
     print("=" * 100)
 
+    chunk_size = _DEFAULT_CHUNK_SIZE
+    overlap = _DEFAULT_OVERLAP
+    context_loaded = False
+
     load_context = input("\nLoad context to VectorDB (y/n)? > ").strip()
     if load_context.lower() in {"y", "yes"}:
-        text_processor.process_text_file(
-            file_name=_MANUAL_PATH,
-            chunk_size=300,
-            overlap=40,
-            dimensions=_DIMENSIONS,
-            truncate_table=True,
-        )
-        print("=" * 100)
+        chunk_size, overlap = prompt_chunk_params(chunk_size, overlap)
+        load_manual(text_processor, chunk_size, overlap)
+        context_loaded = True
+
+    print("Type reload to change chunk size and overlap, or quit to stop.")
 
     conversation = Conversation()
     conversation.add_message(Message(Role.SYSTEM, SYSTEM_PROMPT))
@@ -100,6 +169,17 @@ def run_console_chat(
             print("Goodbye")
             break
         if not user_request:
+            continue
+        if user_request.lower() == "reload":
+            new_chunk_size, new_overlap = prompt_chunk_params(chunk_size, overlap)
+            if context_loaded and (new_chunk_size, new_overlap) == (chunk_size, overlap):
+                print("Chunking parameters unchanged. Keeping the current VectorDB contents.")
+                continue
+
+            print("Reloading the manual. Existing chunks will be truncated first.")
+            load_manual(text_processor, new_chunk_size, new_overlap)
+            chunk_size, overlap = new_chunk_size, new_overlap
+            context_loaded = True
             continue
 
         print(f"{'=' * 100}\nSTEP 1: RETRIEVAL\n{'-' * 100}")
