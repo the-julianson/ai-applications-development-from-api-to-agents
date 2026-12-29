@@ -34,11 +34,41 @@ USER_PROMPT = """##RAG CONTEXT:
 ##USER QUESTION:
 {query}"""
 
+DB_CONFIG = {
+    "host": "localhost",
+    "port": 5433,
+    "database": "vectordb",
+    "user": "postgres",
+    "password": "postgres",
+}
+
+
+def create_embeddings_client() -> EmbeddingsClient:
+    return EmbeddingsClient(
+        endpoint=OPENAI_EMBEDDINGS_ENDPOINT,
+        model_name=OPENAI_EMBEDDINGS_MODEL,
+        api_key=OPENAI_API_KEY,
+    )
+
+
+def create_chat_client() -> ChatCompletionClient:
+    return ChatCompletionClient(
+        endpoint=OPENAI_CHAT_COMPLETIONS_ENDPOINT,
+        model_name=OPENAI_TERRA_MODEL,
+        api_key=OPENAI_API_KEY,
+    )
+
+
+def create_text_processor(
+    embeddings_client: EmbeddingsClient | None = None,
+) -> TextProcessor:
+    return TextProcessor(
+        embeddings_client=embeddings_client or create_embeddings_client(),
+        db_config=DB_CONFIG,
+    )
+
+
 # TODO:
-# - create embeddings client with OPENAI_EMBEDDINGS_MODEL model, OPENAI_EMBEDDINGS_ENDPOINT endpoint and OPENAI_API_KEY
-# - create chat completion client with OPENAI_TERRA_MODEL model, OPENAI_CHAT_COMPLETIONS_ENDPOINT endpoint and OPENAI_API_KEY
-# - create text processor, DB config: {'host': 'localhost','port': 5433,'database': 'vectordb','user': 'postgres','password': 'postgres'}
-# ---
 # Create method that will run console chat with such steps:
 # - get user input from console
 # - retrieve context
