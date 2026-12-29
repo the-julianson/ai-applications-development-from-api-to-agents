@@ -2,6 +2,7 @@ import os
 from enum import StrEnum
 
 import psycopg2
+from psycopg2.extras import RealDictCursor
 
 from t5_rag_advanced.embeddings.embeddings_client import EmbeddingsClient
 from t5_rag_advanced.utils.text import chunk_text
@@ -88,20 +89,63 @@ class TextProcessor:
                 )
             conn.commit()
 
-    # TODO:
-    # provide method `search` that will:
-    #   - apply search mode, user request, top k for search, min score threshold and dimensions
-    #   - generate embeddings from user request
-    #   - search in DB relevant context
-    #     hint 1: to search it in DB you need to create just regular select query
-    #     hint 2: Euclidean distance `<->`, Cosine distance `<=>`
-    #     hint 3: You need to extract `text` from `vectors` table
-    #     hint 4: You need to filter distance in WHERE clause
-    #     hint 5: To get top k use `limit`
+    def search(
+        self,
+        search_mode: SearchMode,
+        user_request: str,
+        top_k: int,
+        score_threshold: float,
+        dimensions: int,
+    ) -> list[str]:
+        """
+        Perform similarity search
+        Args:
+            search_mode: Search mode (Cosine or Euclidian distance)
+            user_request: User request
+            top_k: Number of results to return
+            score_threshold: Minimum score to return (range 0.0 -> 1.0)
+            dimensions: Number of dimensions to return (has to be the same as data persisted in VectorDB)
+        """
+        if top_k < 1:
+            raise ValueError("top_k must be at least 1")
+        if score_threshold < 0 or score_threshold > 1:
+            raise ValueError("score_threshold must be in [0.0..., 0.99...] range")
 
+        embeddings = self.embeddings_client.get_embeddings(user_request, dimensions)
+        vector_string = f"[{','.join(map(str, embeddings[0]))}]"
 
-# SELECT text, embedding <->  '[0.23, -0.45, 0.67, ..., 0.12]'::vector AS distance
-# FROM vectors
-# WHERE embedding <->  '[0.23, -0.45, 0.67, ..., 0.12]'::vector <= {score}
-# ORDER BY distance
-# LIMIT {top_k};
+        if search_mode == SearchMode.COSINE_DISTANCE:
+            max_distance = 1.0 - score_threshold
+        else:
+            max_distance = (
+                float("inf") if score_threshold == 0 else (1.0 / score_threshold) - 1.0
+            )
+
+        retrieved_chunks = []
+        with self._get_connection() as conn:
+            with conn.cursor(cursor_factory=RealDictCursor) as cursor:
+                cursor.execute(
+                    self._get_search_query(search_mode),
+                    (vector_string, vector_string, max_distance, top_k),
+                )
+                results = cursor.fetchall()
+
+                for row in results:
+                    if search_mode == SearchMode.COSINE_DISTANCE:
+                        similarity = 1.0 - row["distance"]
+                    else:
+                        similarity = 1.0 / (1.0 + row["distance"])
+
+                    print(f"---Similarity score: {similarity:.2f}---")
+                    print(f"Data: {row['text']}\n")
+                    retrieved_chunks.append(row["text"])
+
+        return retrieved_chunks
+
+    def _get_search_query(self, search_mode: SearchMode) -> str:
+        operator = "<->" if search_mode == SearchMode.EUCLIDIAN_DISTANCE else "<=>"
+        return f"""SELECT text, embedding {operator} %s::vector AS distance
+                      FROM vectors
+                      WHERE embedding {operator} %s::vector <= %s
+                      ORDER BY distance
+                      LIMIT %s"""
