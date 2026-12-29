@@ -49,6 +49,7 @@ _DIMENSIONS = 384
 _DEFAULT_CHUNK_SIZE = 300
 _DEFAULT_OVERLAP = 40
 _MIN_CHUNK_SIZE = 10
+_DEFAULT_SEARCH_MODE = SearchMode.COSINE_DISTANCE
 
 
 def create_embeddings_client() -> EmbeddingsClient:
@@ -125,6 +126,26 @@ def prompt_chunk_params(chunk_size: int, overlap: int) -> tuple[int, int]:
             return new_chunk_size, new_overlap
 
 
+def parse_search_mode(raw: str) -> SearchMode:
+    value = raw.strip().lower()
+    if value in {"cosine", "c"}:
+        return SearchMode.COSINE_DISTANCE
+    if value in {"euclidean", "euclidian", "e"}:
+        return SearchMode.EUCLIDIAN_DISTANCE
+    raise ValueError("Please enter cosine or euclidean.")
+
+
+def prompt_search_mode(current: SearchMode) -> SearchMode:
+    while True:
+        raw = input(f"Search mode (cosine/euclidean) [{current.value}]? > ").strip()
+        if raw == "":
+            return current
+        try:
+            return parse_search_mode(raw)
+        except ValueError as exc:
+            print(exc)
+
+
 def load_manual(
     text_processor: TextProcessor,
     chunk_size: int,
@@ -150,6 +171,7 @@ def run_console_chat(
 
     chunk_size = _DEFAULT_CHUNK_SIZE
     overlap = _DEFAULT_OVERLAP
+    search_mode = _DEFAULT_SEARCH_MODE
     context_loaded = False
 
     load_context = input("\nLoad context to VectorDB (y/n)? > ").strip()
@@ -158,7 +180,11 @@ def run_console_chat(
         load_manual(text_processor, chunk_size, overlap)
         context_loaded = True
 
-    print("Type reload to change chunk size and overlap, or quit to stop.")
+    search_mode = prompt_search_mode(search_mode)
+    print(
+        "Type reload to change chunk size and overlap, "
+        "mode to change cosine/euclidean search, or quit to stop."
+    )
 
     conversation = Conversation()
     conversation.add_message(Message(Role.SYSTEM, SYSTEM_PROMPT))
@@ -181,10 +207,18 @@ def run_console_chat(
             chunk_size, overlap = new_chunk_size, new_overlap
             context_loaded = True
             continue
+        if user_request.lower() == "mode":
+            search_mode = prompt_search_mode(search_mode)
+            print(
+                f"Search mode set to {search_mode.value}. "
+                "VectorDB contents are unchanged."
+            )
+            continue
 
         print(f"{'=' * 100}\nSTEP 1: RETRIEVAL\n{'-' * 100}")
+        print(f"Search mode: {search_mode.value}")
         context_chunks = text_processor.search(
-            search_mode=SearchMode.COSINE_DISTANCE,
+            search_mode=search_mode,
             user_request=user_request,
             top_k=5,
             score_threshold=0.5,
