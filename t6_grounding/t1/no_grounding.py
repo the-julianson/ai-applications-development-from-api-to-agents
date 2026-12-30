@@ -42,24 +42,19 @@ USER_PROMPT = """## USER DATA:
 class TokenTracker:
 
     def __init__(self):
-        #TODO:
-        # - Initialize total_tokens counter to 0
-        # - Initialize batch_tokens as an empty list to store per-batch token counts
-        raise NotImplementedError
+        self.total_tokens = 0
+        self.batch_tokens = []
 
     def add_tokens(self, tokens: int):
-        #TODO:
-        # - Add tokens to the total_tokens counter
-        # - Append tokens to the batch_tokens list
-        raise NotImplementedError
+        self.total_tokens += tokens
+        self.batch_tokens.append(tokens)
 
     def get_summary(self) -> dict:
-        #TODO:
-        # - Return a dict with:
-        #   - 'total_tokens': total accumulated tokens
-        #   - 'batch_count': number of batches processed (length of batch_tokens list)
-        #   - 'batch_tokens': list of tokens per batch
-        raise NotImplementedError
+        return {
+            "total_tokens": self.total_tokens,
+            "batch_count": len(self.batch_tokens),
+            "batch_tokens": self.batch_tokens,
+        }
 
 
 llm_client = AsyncOpenAI(api_key=OPENAI_API_KEY)
