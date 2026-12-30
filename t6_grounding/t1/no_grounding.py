@@ -6,26 +6,37 @@ from openai import AsyncOpenAI
 from commons.constants import OPENAI_API_KEY, OPENAI_LUNA_MODEL
 from t6_grounding.user_service_client import UserServiceClient
 
-#TODO:
-# Define BATCH_SYSTEM_PROMPT - instructs the LLM to act as a user search assistant:
-#   - Analyze the search criteria from the user question
-#   - Examine each user in the provided list and determine if they match
-#   - Return full details of matching users in their original format
-#   - Return exactly "NO_MATCHES_FOUND" if no users match
-BATCH_SYSTEM_PROMPT = None
+# First LLM pass: search one batch of users. The model sees raw records and
+# must copy matching users back unchanged, or emit the exact no-match token.
+BATCH_SYSTEM_PROMPT = """You are a user search assistant. Find users from the provided list that match the search criteria.
 
-#TODO:
-# Define FINAL_SYSTEM_PROMPT - instructs the LLM to compile final search results:
-#   - Review all batch search results
-#   - Combine and deduplicate matching users found across batches
-#   - Present results in a clear, organized manner
-FINAL_SYSTEM_PROMPT = None
+INSTRUCTIONS:
+1. Analyze the user question to understand the search criteria.
+2. Examine each user in the provided list and determine if they match.
+3. Return the full details of matching users in their original format.
+4. If a user partially matches or might match, include them.
 
-#TODO:
-# Define USER_PROMPT template with two placeholders:
-#   - {context} - the formatted user data
-#   - {query}   - the user's search question
-USER_PROMPT = None
+OUTPUT FORMAT:
+- If matching users are found: return their full details exactly as provided, keeping the original format.
+- If no users match: respond with exactly "NO_MATCHES_FOUND".
+"""
+
+# Second LLM pass: merge batch hits into one answer. This is still ungrounded
+# generation, so the model can rewrite or drop fields from the original records.
+FINAL_SYSTEM_PROMPT = """You compile the final user search results.
+
+INSTRUCTIONS:
+1. Review all batch search results.
+2. Combine and deduplicate matching users found across batches.
+3. Present the results in a clear, organized manner.
+4. If no users match, say that no matching users were found and suggest refining the search.
+"""
+
+USER_PROMPT = """## USER DATA:
+{context}
+
+## SEARCH QUERY:
+{query}"""
 
 
 class TokenTracker:
