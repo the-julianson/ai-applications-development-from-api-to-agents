@@ -65,12 +65,30 @@ class SearchRequest(BaseModel):
 
 class SearchRequests(BaseModel):
     search_request_parameters: list[SearchRequest] = Field(
-        description="List of search parameters to execute",
-        default_factory=list
+        description="List of search parameters to execute", default_factory=list
     )
 
 
+class TokenTracker:
+    def __init__(self):
+        self.total_tokens = 0
+        self.call_tokens = []
+
+    def add_tokens(self, tokens: int):
+        self.total_tokens += tokens
+        self.call_tokens.append(tokens)
+
+    def get_summary(self) -> dict:
+        return {
+            "total_tokens": self.total_tokens,
+            "call_count": len(self.call_tokens),
+            "call_tokens": self.call_tokens,
+        }
+
+
 llm_client = OpenAI(api_key=OPENAI_API_KEY)
+
+token_tracker = TokenTracker()
 
 user_client = UserServiceClient()
 
@@ -87,6 +105,9 @@ def retrieve_context(user_question: str) -> list[dict[str, Any]]:
         messages=messages,
         response_format=SearchRequests,
     )
+    total_tokens = response.usage.total_tokens if response.usage else 0
+    token_tracker.add_tokens(total_tokens)
+    print(f"Tokens used: {total_tokens}")
     search_requests: SearchRequests | None = response.choices[0].message.parsed
     parameters = (
         search_requests.search_request_parameters if search_requests is not None else []
@@ -128,6 +149,9 @@ def generate_answer(augmented_prompt: str) -> str:
         reasoning_effort="none",
         messages=messages,
     )
+    total_tokens = response.usage.total_tokens if response.usage else 0
+    token_tracker.add_tokens(total_tokens)
+    print(f"Tokens used: {total_tokens}")
     return response.choices[0].message.content or ""
 
 
@@ -141,10 +165,10 @@ def main():
     while True:
         user_question = input("> ").strip()
         if user_question:
-            if user_question.lower() in ['quit', 'exit']:
+            if user_question.lower() in ["quit", "exit"]:
                 break
 
-            #TODO:
+            # TODO:
             # - Print "\n--- Retrieving context ---"
             # - Call retrieve_context(user_question) and store in context
             # - If context is not empty:

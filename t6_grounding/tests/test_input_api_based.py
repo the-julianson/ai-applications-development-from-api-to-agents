@@ -43,7 +43,8 @@ def test_retrieve_context_searches_live_api_with_extracted_fields(monkeypatch):
     )
     parse = Mock(
         return_value=SimpleNamespace(
-            choices=[SimpleNamespace(message=SimpleNamespace(parsed=parsed))]
+            usage=SimpleNamespace(total_tokens=18),
+            choices=[SimpleNamespace(message=SimpleNamespace(parsed=parsed))],
         )
     )
     search_users = Mock(return_value=SAMPLE_USERS[:1])
@@ -54,6 +55,11 @@ def test_retrieve_context_searches_live_api_with_extracted_fields(monkeypatch):
 
     assert users == SAMPLE_USERS[:1]
     search_users.assert_called_once_with(name="John", surname="Smith")
+    assert api.token_tracker.get_summary() == {
+        "total_tokens": 18,
+        "call_count": 1,
+        "call_tokens": [18],
+    }
     kwargs = parse.call_args.kwargs
     assert kwargs["model"] == OPENAI_LUNA_MODEL
     assert kwargs["temperature"] == 0.0
@@ -70,7 +76,8 @@ def test_retrieve_context_returns_empty_when_no_search_fields_are_found(monkeypa
         "parse",
         Mock(
             return_value=SimpleNamespace(
-                choices=[SimpleNamespace(message=SimpleNamespace(parsed=parsed))]
+                usage=SimpleNamespace(total_tokens=11),
+                choices=[SimpleNamespace(message=SimpleNamespace(parsed=parsed))],
             )
         ),
     )
@@ -81,6 +88,7 @@ def test_retrieve_context_returns_empty_when_no_search_fields_are_found(monkeypa
 
     assert users == []
     search_users.assert_not_called()
+    assert api.token_tracker.get_summary()["total_tokens"] == 11
 
 
 def test_augment_prompt_formats_retrieved_users_into_rag_sections():
@@ -96,7 +104,8 @@ def test_augment_prompt_formats_retrieved_users_into_rag_sections():
 def test_generate_answer_sends_system_and_augmented_messages(monkeypatch):
     create = Mock(
         return_value=SimpleNamespace(
-            choices=[SimpleNamespace(message=SimpleNamespace(content="John Smith"))]
+            usage=SimpleNamespace(total_tokens=27),
+            choices=[SimpleNamespace(message=SimpleNamespace(content="John Smith"))],
         )
     )
     monkeypatch.setattr(api.llm_client.chat.completions, "create", create)
@@ -104,6 +113,11 @@ def test_generate_answer_sends_system_and_augmented_messages(monkeypatch):
     answer = api.generate_answer("augmented prompt")
 
     assert answer == "John Smith"
+    assert api.token_tracker.get_summary() == {
+        "total_tokens": 27,
+        "call_count": 1,
+        "call_tokens": [27],
+    }
     kwargs = create.call_args.kwargs
     assert kwargs["model"] == OPENAI_LUNA_MODEL
     assert kwargs["temperature"] == 0.0
@@ -120,9 +134,34 @@ def test_generate_answer_defaults_missing_content_to_empty_string(monkeypatch):
         "create",
         Mock(
             return_value=SimpleNamespace(
-                choices=[SimpleNamespace(message=SimpleNamespace(content=None))]
+                usage=None,
+                choices=[SimpleNamespace(message=SimpleNamespace(content=None))],
             )
         ),
     )
 
     assert api.generate_answer("augmented prompt") == ""
+    assert api.token_tracker.get_summary() == {
+        "total_tokens": 0,
+        "call_count": 1,
+        "call_tokens": [0],
+    }
+
+
+def test_token_tracker_starts_at_zero_and_records_each_call():
+    tracker = api.TokenTracker()
+
+    assert tracker.get_summary() == {
+        "total_tokens": 0,
+        "call_count": 0,
+        "call_tokens": [],
+    }
+
+    tracker.add_tokens(18)
+    tracker.add_tokens(27)
+
+    assert tracker.get_summary() == {
+        "total_tokens": 45,
+        "call_count": 2,
+        "call_tokens": [18, 27],
+    }
