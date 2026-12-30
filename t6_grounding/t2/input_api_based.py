@@ -7,28 +7,49 @@ from pydantic import BaseModel, Field
 from commons.constants import OPENAI_API_KEY, OPENAI_LUNA_MODEL
 from t6_grounding.user_service_client import UserServiceClient
 
-#TODO:
-# Define QUERY_ANALYSIS_PROMPT - instructs the LLM to act as a query analysis system:
-#   - Available search fields: name, surname, email
-#   - Analyze the user question and extract explicit search values
-#   - Map extracted values to the appropriate search fields
-#   - Only extract values that are clearly stated - do not infer or assume
-#   - Include examples: "Who is John?" → name: "John", "Find John Smith" → name: "John", surname: "Smith"
-QUERY_ANALYSIS_PROMPT = None
+# First LLM pass: extract only explicit API search fields from the question.
+# Hiking, psychology, and other free-text interests are not searchable here.
+QUERY_ANALYSIS_PROMPT = """You are a query analysis system that extracts search parameters from user questions about users.
 
-#TODO:
-# Define SYSTEM_PROMPT - instructs the LLM to act as a RAG-powered assistant:
-#   - The user message contains two sections: RAG CONTEXT and USER QUESTION
-#   - Answer ONLY based on the provided RAG CONTEXT and conversation history
-#   - If no relevant information exists in RAG CONTEXT, state that the question cannot be answered
-#   - Format user information clearly when presenting it
-SYSTEM_PROMPT = None
+## Available Search Fields:
+- **name**: User's first name (e.g., "John", "Mary")
+- **surname**: User's last name (e.g., "Smith", "Johnson")
+- **email**: User's email address (e.g., "john@example.com")
 
-#TODO:
-# Define USER_PROMPT template with two placeholders:
-#   - {context} - the retrieved user data formatted as text
-#   - {query}   - the user's original question
-USER_PROMPT = None
+## Instructions:
+1. Analyze the user's question and identify what they're looking for.
+2. Extract specific search values mentioned in the query.
+3. Map them to the appropriate search fields.
+4. If multiple search criteria are mentioned, include all of them.
+5. Only extract explicit values. Do not infer or assume values that are not mentioned.
+
+## Examples:
+- "Who is John?" → name: "John"
+- "Find users with surname Smith" → surname: "Smith"
+- "Look for john@example.com" → email: "john@example.com"
+- "Find John Smith" → name: "John", surname: "Smith"
+- "I need user emails that filled with hiking" → no clear search parameters
+"""
+
+# Second LLM pass: answer only from the users returned by the live API search.
+SYSTEM_PROMPT = """You are a RAG-powered assistant that answers questions about user information.
+
+## Structure of User message:
+- `RAG CONTEXT`: retrieved user records relevant to the query
+- `USER QUESTION`: the user's actual question
+
+## Instructions:
+- Use `RAG CONTEXT` when answering the `USER QUESTION`.
+- Answer ONLY based on conversation history and `RAG CONTEXT`.
+- If no relevant information exists in `RAG CONTEXT`, state that the question cannot be answered.
+- Format user information clearly when presenting it.
+"""
+
+USER_PROMPT = """## RAG CONTEXT:
+{context}
+
+## USER QUESTION:
+{query}"""
 
 
 class SearchField(StrEnum):
