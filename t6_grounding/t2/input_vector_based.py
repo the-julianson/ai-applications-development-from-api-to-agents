@@ -9,18 +9,24 @@ from openai import OpenAI
 from commons.constants import OPENAI_API_KEY, OPENAI_EMBEDDINGS_MODEL, OPENAI_LUNA_MODEL
 from t6_grounding.user_service_client import UserServiceClient
 
-#TODO:
-# Define SYSTEM_PROMPT - instructs the LLM to act as a RAG-powered assistant:
-#   - The user message contains two sections: RAG CONTEXT and USER QUESTION
-#   - Answer ONLY based on the provided RAG CONTEXT and conversation history
-#   - If no relevant information exists in RAG CONTEXT, state that the question cannot be answered
-SYSTEM_PROMPT = None
+# Answer only from the users retrieved by vector similarity search.
+SYSTEM_PROMPT = """You are a RAG-powered assistant that answers questions about user information.
 
-#TODO:
-# Define USER_PROMPT template with two placeholders:
-#   - {context} - the retrieved user data
-#   - {query}   - the user's question
-USER_PROMPT = None
+## Structure of User message:
+- `RAG CONTEXT`: retrieved user records relevant to the query
+- `USER QUESTION`: the user's actual question
+
+## Instructions:
+- Use `RAG CONTEXT` when answering the `USER QUESTION`.
+- Answer ONLY based on conversation history and `RAG CONTEXT`.
+- If no relevant information exists in `RAG CONTEXT`, state that the question cannot be answered.
+"""
+
+USER_PROMPT = """## RAG CONTEXT:
+{context}
+
+## USER QUESTION:
+{query}"""
 
 
 def format_user_document(user: dict[str, Any]) -> str:
