@@ -63,14 +63,13 @@ token_tracker = TokenTracker()
 
 
 def join_context(context: list[dict[str, Any]]) -> str:
-    #TODO:
-    # - Initialize an empty string for the result
-    # - Iterate through each user in the context list
-    # - For each user, add a "User:" header line
-    # - For each key-value pair in the user dict, add an indented "  key: value" line
-    # - Add a blank line after each user for readability
-    # - Return the formatted string
-    raise NotImplementedError
+    result = ""
+    for user in context:
+        result += "User:\n"
+        for key, value in user.items():
+            result += f"  {key}: {value}\n"
+        result += "\n"
+    return result
 
 
 async def generate_response(system_prompt: str, user_message: str) -> str:
