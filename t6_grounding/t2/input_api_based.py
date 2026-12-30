@@ -118,11 +118,17 @@ def augment_prompt(user_question: str, context: list[dict[str, Any]]) -> str:
 
 
 def generate_answer(augmented_prompt: str) -> str:
-    #TODO:
-    # - Build a messages list with SYSTEM_PROMPT as system and augmented_prompt as user
-    # - Call llm_client.chat.completions.create with model=OPENAI_LUNA_MODEL, temperature=0.0, reasoning_effort="none"
-    # - Return the response content string (default to "" if None)
-    raise NotImplementedError
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": augmented_prompt},
+    ]
+    response = llm_client.chat.completions.create(
+        model=OPENAI_LUNA_MODEL,
+        temperature=0.0,
+        reasoning_effort="none",
+        messages=messages,
+    )
+    return response.choices[0].message.content or ""
 
 
 def main():
