@@ -105,12 +105,16 @@ def retrieve_context(user_question: str) -> list[dict[str, Any]]:
 
 
 def augment_prompt(user_question: str, context: list[dict[str, Any]]) -> str:
-    #TODO:
-    # - Format each user in context as a "User:\n  key: value\n" block (with blank line after each)
-    # - Insert the formatted string into USER_PROMPT using .format(context=..., query=user_question)
-    # - Print the augmented prompt
-    # - Return the augmented prompt string
-    raise NotImplementedError
+    context_str = ""
+    for user in context:
+        context_str += "User:\n"
+        for key, value in user.items():
+            context_str += f"  {key}: {value}\n"
+        context_str += "\n"
+
+    augmented_prompt = USER_PROMPT.format(context=context_str, query=user_question)
+    print(augmented_prompt)
+    return augmented_prompt
 
 
 def generate_answer(augmented_prompt: str) -> str:
