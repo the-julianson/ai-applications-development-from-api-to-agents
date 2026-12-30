@@ -62,7 +62,13 @@ class UserRAG:
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb):
-        pass
+        # Drop the in-memory FAISS index when the query loop ends.
+        if self.vectorstore is not None:
+            print("Closing vectorstore...")
+            self.vectorstore = None
+            print("✅ Vectorstore closed.")
+        if exc_type is not None:
+            print(f"UserRAG stopped because of {exc_type.__name__}: {exc_val}")
 
     async def _create_vectorstore_with_batching(
         self, documents: list[Document], batch_size: int = 100
