@@ -3,15 +3,15 @@ import os
 import pytest
 
 from t6_grounding.t1 import no_grounding
+from t6_grounding.t2 import input_api_based
 
 
 @pytest.fixture(autouse=True)
 def reset_token_tracker():
     no_grounding.token_tracker.total_tokens = 0
     no_grounding.token_tracker.batch_tokens = []
-    yield
-    no_grounding.token_tracker.total_tokens = 0
-    no_grounding.token_tracker.batch_tokens = []
+    input_api_based.token_tracker.total_tokens = 0
+    input_api_based.token_tracker.call_tokens = []
 
 
 def pytest_collection_modifyitems(config, items):
