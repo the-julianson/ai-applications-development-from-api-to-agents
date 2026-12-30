@@ -76,18 +76,32 @@ user_client = UserServiceClient()
 
 
 def retrieve_context(user_question: str) -> list[dict[str, Any]]:
-    #TODO:
-    # - Build a messages list with QUERY_ANALYSIS_PROMPT as system and user_question as user
-    # - Call llm_client.beta.chat.completions.parse with:
-    #   - model=OPENAI_LUNA_MODEL, temperature=0.0, reasoning_effort="none"
-    #   - response_format=SearchRequests
-    # - Extract search_request_parameters from the parsed response
-    # - If parameters exist:
-    #   - Build a dict mapping search_field.value → search_value for each parameter
-    #   - Print "Searching with parameters: {dict}"
-    #   - Return user_client.search_users(**dict)
-    # - If no parameters found, print "No specific search parameters found!" and return []
-    raise NotImplementedError
+    messages = [
+        {"role": "system", "content": QUERY_ANALYSIS_PROMPT},
+        {"role": "user", "content": user_question},
+    ]
+    response = llm_client.beta.chat.completions.parse(
+        model=OPENAI_LUNA_MODEL,
+        temperature=0.0,
+        reasoning_effort="none",
+        messages=messages,
+        response_format=SearchRequests,
+    )
+    search_requests: SearchRequests | None = response.choices[0].message.parsed
+    parameters = (
+        search_requests.search_request_parameters if search_requests is not None else []
+    )
+
+    if parameters:
+        requests_dict = {
+            search_request.search_field.value: search_request.search_value
+            for search_request in parameters
+        }
+        print(f"Searching with parameters: {requests_dict}")
+        return user_client.search_users(**requests_dict)
+
+    print("No specific search parameters found!")
+    return []
 
 
 def augment_prompt(user_question: str, context: list[dict[str, Any]]) -> str:
