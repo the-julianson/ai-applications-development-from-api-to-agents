@@ -98,36 +98,48 @@ async def main():
     print(" - Do we have someone with name John that loves traveling?")
 
     user_question = input("> ").strip()
+    if not user_question:
+        return
 
-    #TODO:
-    # - Check if user_question is not empty, then:
-    # 1. FETCH & BATCH USERS:
-    #    - Print "\n--- Searching user database ---"
-    #    - Fetch all users via UserServiceClient().get_all_users()
-    #    - Split users into batches of 100 using list slicing
-    #      Hint: [users[i:i + 100] for i in range(0, len(users), 100)]
-    # 2. PARALLEL BATCH SEARCH:
-    #    - Build a list of coroutines: for each batch call generate_response(...)
-    #      with BATCH_SYSTEM_PROMPT and USER_PROMPT formatted with join_context(batch) and user_question
-    #    - Run all coroutines IN PARALLEL using asyncio.gather(...)
-    #    - Store results in batch_results
-    # 3. FILTER RESULTS:
-    #    - Print "\n--- Compiling results ---"
-    #    - Filter batch_results to keep only results where result.strip() != "NO_MATCHES_FOUND"
-    #    - Store filtered results in relevant_results
-    # 4. FINAL GENERATION:
-    #    - Print "\n=== SEARCH RESULTS ==="
-    #    - If relevant_results is not empty:
-    #      - Join relevant_results with "\n\n" into combined_results
-    #      - Call generate_response with FINAL_SYSTEM_PROMPT and a message combining
-    #        combined_results and user_question
-    #    - Otherwise:
-    #      - Print "\n=== SEARCH RESULTS ===" and a "No users found" message
-    #      - Suggest refining the search
-    # 5. PRINT PERFORMANCE SUMMARY:
-    #    - Get the token usage summary from token_tracker.get_summary()
-    #    - Print "\n=== Performance ===" with total API calls (batch_count) and total tokens
-    raise NotImplementedError
+    print("\n--- Searching user database ---")
+    users = UserServiceClient().get_all_users()
+    user_batches = [users[i:i + 100] for i in range(0, len(users), 100)]
+
+    tasks = [
+        generate_response(
+            system_prompt=BATCH_SYSTEM_PROMPT,
+            user_message=USER_PROMPT.format(
+                context=join_context(user_batch),
+                query=user_question,
+            ),
+        )
+        for user_batch in user_batches
+    ]
+    batch_results = await asyncio.gather(*tasks)
+
+    print("\n--- Compiling results ---")
+    relevant_results = [
+        result for result in batch_results if result.strip() != "NO_MATCHES_FOUND"
+    ]
+
+    print("\n=== SEARCH RESULTS ===")
+    if relevant_results:
+        combined_results = "\n\n".join(relevant_results)
+        await generate_response(
+            system_prompt=FINAL_SYSTEM_PROMPT,
+            user_message=(
+                f"SEARCH RESULTS:\n{combined_results}\n\nORIGINAL QUERY: {user_question}"
+            ),
+        )
+    else:
+        print("\n=== SEARCH RESULTS ===")
+        print(f"No users found matching '{user_question}'")
+        print("\nTry refining your search or using different keywords.")
+
+    summary = token_tracker.get_summary()
+    print("\n=== Performance ===")
+    print(f"Total API calls: {summary['batch_count']}")
+    print(f"Total tokens: {summary['total_tokens']}")
 
 
 if __name__ == "__main__":
