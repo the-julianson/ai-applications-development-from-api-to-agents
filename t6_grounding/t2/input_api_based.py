@@ -168,16 +168,24 @@ def main():
             if user_question.lower() in ["quit", "exit"]:
                 break
 
-            # TODO:
-            # - Print "\n--- Retrieving context ---"
-            # - Call retrieve_context(user_question) and store in context
-            # - If context is not empty:
-            #   - Print "\n--- Augmenting prompt ---"
-            #   - Call augment_prompt(user_question, context) and store in augmented_prompt
-            #   - Print "\n--- Generating answer ---"
-            #   - Call generate_answer(augmented_prompt), print "\nAnswer: {answer}\n"
-            # - Otherwise: print "\n--- No relevant information found ---"
-            raise NotImplementedError
+            token_tracker.total_tokens = 0
+            token_tracker.call_tokens = []
+
+            print("\n--- Retrieving context ---")
+            context = retrieve_context(user_question)
+            if context:
+                print("\n--- Augmenting prompt ---")
+                augmented_prompt = augment_prompt(user_question, context)
+                print("\n--- Generating answer ---")
+                answer = generate_answer(augmented_prompt)
+                print(f"\nAnswer: {answer}\n")
+            else:
+                print("\n--- No relevant information found ---")
+
+            summary = token_tracker.get_summary()
+            print("\n=== Performance ===")
+            print(f"Total API calls: {summary['call_count']}")
+            print(f"Total tokens: {summary['total_tokens']}")
 
 
 if __name__ == "__main__":

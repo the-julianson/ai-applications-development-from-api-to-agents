@@ -165,3 +165,43 @@ def test_token_tracker_starts_at_zero_and_records_each_call():
         "call_count": 2,
         "call_tokens": [18, 27],
     }
+
+
+def test_main_retrieves_augments_and_generates_when_users_are_found(
+    monkeypatch, capsys
+):
+    answers = iter(["Who is John?", "quit"])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+    monkeypatch.setattr(api, "retrieve_context", Mock(return_value=SAMPLE_USERS[:1]))
+    monkeypatch.setattr(api, "augment_prompt", Mock(return_value="augmented"))
+    monkeypatch.setattr(api, "generate_answer", Mock(return_value="John Smith"))
+
+    api.main()
+
+    output = capsys.readouterr().out
+    api.retrieve_context.assert_called_once_with("Who is John?")
+    api.augment_prompt.assert_called_once_with("Who is John?", SAMPLE_USERS[:1])
+    api.generate_answer.assert_called_once_with("augmented")
+    assert "--- Retrieving context ---" in output
+    assert "--- Augmenting prompt ---" in output
+    assert "--- Generating answer ---" in output
+    assert "Answer: John Smith" in output
+    assert "=== Performance ===" in output
+
+
+def test_main_skips_generation_when_no_context_is_found(monkeypatch, capsys):
+    answers = iter(["I need user emails that filled with hiking", "exit"])
+    monkeypatch.setattr("builtins.input", lambda _: next(answers))
+    monkeypatch.setattr(api, "retrieve_context", Mock(return_value=[]))
+    augment = Mock()
+    generate = Mock()
+    monkeypatch.setattr(api, "augment_prompt", augment)
+    monkeypatch.setattr(api, "generate_answer", generate)
+
+    api.main()
+
+    output = capsys.readouterr().out
+    augment.assert_not_called()
+    generate.assert_not_called()
+    assert "--- No relevant information found ---" in output
+    assert "=== Performance ===" in output
