@@ -78,4 +78,25 @@ Open [t3/in_out_grounding.py](t3/in_out_grounding.py) and explore how it works:
 
 ---
 
+## Tests
+
+The t1 tests live in [`tests/`](tests/). They use fakes for the user service and the model, so a normal run does not call OpenAI or spend tokens. One test is marked `live`. It sends a tiny prompt to the real API and stays skipped unless you ask for it.
+
+From the repository root, with the virtual environment active:
+
+```bash
+pip install -r requirements-dev.txt
+pytest t6_grounding/tests
+```
+
+The live smoke test needs a real `OPENAI_API_KEY`. Run it only when you want to spend tokens:
+
+```bash
+pytest t6_grounding/tests --run-live
+```
+
+Do not commit `.env` or paste key values into logs or pull requests.
+
+---
+
 **Congratulations 🎉 You now understand the trade-offs between No Grounding, Input Grounding, and Input-Output Grounding approaches!**
