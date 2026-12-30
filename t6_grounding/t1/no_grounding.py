@@ -75,19 +75,22 @@ def join_context(context: list[dict[str, Any]]) -> str:
 async def generate_response(system_prompt: str, user_message: str) -> str:
     print("Processing...")
 
-    #TODO:
-    # - Build a messages list with a system role entry and a user role entry
-    # - Call llm_client.chat.completions.create with:
-    #   - model=OPENAI_LUNA_MODEL
-    #   - temperature=0.0
-    #   - reasoning_effort="none" (GPT-5.6 accepts a non-default temperature only without reasoning)
-    #   - messages=messages
-    # - Extract total_tokens from response.usage (default to 0 if usage is None)
-    # - Track tokens using token_tracker.add_tokens(...)
-    # - Extract the content string from response.choices[0].message.content (default to "")
-    # - Print the response content and token count to console
-    # - Return the content string
-    raise NotImplementedError
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_message},
+    ]
+    response = await llm_client.chat.completions.create(
+        model=OPENAI_LUNA_MODEL,
+        temperature=0.0,
+        reasoning_effort="none",  # GPT-5.6 accepts a non-default temperature only without reasoning
+        messages=messages,
+    )
+    total_tokens = response.usage.total_tokens if response.usage else 0
+    token_tracker.add_tokens(total_tokens)
+
+    content = response.choices[0].message.content or ""
+    print(f"Response: \n {content}\nTokens used: {total_tokens}\n")
+    return content
 
 
 async def main():
