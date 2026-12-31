@@ -4,6 +4,20 @@ import pytest
 
 from t6_grounding.t1 import no_grounding
 from t6_grounding.t2 import input_api_based
+from t6_grounding.t2 import input_vector_based
+
+
+def pytest_addoption(parser):
+    try:
+        parser.addoption(
+            "--run-live",
+            action="store_true",
+            default=False,
+            help="Run live LLM tests that spend tokens.",
+        )
+    except ValueError:
+        # t2/t3 already register this option when the full suite runs.
+        pass
 
 
 @pytest.fixture(autouse=True)
@@ -12,6 +26,10 @@ def reset_token_tracker():
     no_grounding.token_tracker.batch_tokens = []
     input_api_based.token_tracker.total_tokens = 0
     input_api_based.token_tracker.call_tokens = []
+    input_vector_based.token_tracker.embedding_tokens = 0
+    input_vector_based.token_tracker.generation_tokens = 0
+    input_vector_based.token_tracker.embedding_calls = []
+    input_vector_based.token_tracker.generation_calls = []
 
 
 def pytest_collection_modifyitems(config, items):
