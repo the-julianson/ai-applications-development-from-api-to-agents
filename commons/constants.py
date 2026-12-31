@@ -64,5 +64,9 @@ GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models"
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_FLASH_MODEL = "gemini-3-flash-preview"
 
+# Voyage AI embeddings. Anthropic does not offer its own embedding model.
+VOYAGE_API_KEY = os.getenv("VOYAGE_API_KEY", "")
+VOYAGE_EMBEDDINGS_MODEL = "voyage-4"
+
 # User Service API configuration
 USER_SERVICE_ENDPOINT = "http://localhost:8041"

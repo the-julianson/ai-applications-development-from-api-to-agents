@@ -58,7 +58,11 @@ def test_second_startup_loads_the_saved_faiss_index(tmp_path, monkeypatch):
     index_dir = tmp_path / "microwave_faiss_index"
     monkeypatch.setattr(rag_app, "_INDEX_DIR", str(index_dir))
 
-    first = rag_app.MicrowaveRAG(KeywordEmbeddings(), FakeLLM())
+    first = rag_app.MicrowaveRAG(
+        KeywordEmbeddings(),
+        FakeLLM(),
+        index_dir=str(index_dir),
+    )
     assert index_dir.exists()
 
     created = {"count": 0}
@@ -69,7 +73,11 @@ def test_second_startup_loads_the_saved_faiss_index(tmp_path, monkeypatch):
         return original_create(self)
 
     monkeypatch.setattr(rag_app.MicrowaveRAG, "_create_new_index", tracking_create)
-    second = rag_app.MicrowaveRAG(KeywordEmbeddings(), FakeLLM())
+    second = rag_app.MicrowaveRAG(
+        KeywordEmbeddings(),
+        FakeLLM(),
+        index_dir=str(index_dir),
+    )
 
     assert created["count"] == 0
     assert second.vectorstore is not None

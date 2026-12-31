@@ -55,4 +55,8 @@ class FakeLLM:
 def rag(tmp_path, monkeypatch):
     index_dir = tmp_path / "microwave_faiss_index"
     monkeypatch.setattr(rag_app, "_INDEX_DIR", str(index_dir))
-    return rag_app.MicrowaveRAG(KeywordEmbeddings(), FakeLLM())
+    return rag_app.MicrowaveRAG(
+        KeywordEmbeddings(),
+        FakeLLM(),
+        index_dir=str(index_dir),
+    )
