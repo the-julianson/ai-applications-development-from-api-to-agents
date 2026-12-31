@@ -96,6 +96,10 @@ Task 2 and Task 3 also have test suites. Install the extra dependencies with `pi
 
 ---
 
+## CI
+
+Pull requests into `julian-completed` run [`.github/workflows/ci.yml`](.github/workflows/ci.yml). The job installs `requirements-dev.txt`, then runs Ruff, pre-commit, cassette tests, the cassette secret scan, and the large-file warning.
+
 ## Local checks
 
 Install the development tools, including pre-commit and Ruff:

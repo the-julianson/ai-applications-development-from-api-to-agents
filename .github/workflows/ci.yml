@@ -22,6 +22,14 @@ jobs:
       - name: Install test dependencies
         run: pip install -r requirements-dev.txt
 
+      - name: Lint and format with Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Run pre-commit hooks
+        run: pre-commit run --all-files --show-diff-on-failure
+
       - name: Replay cassette tests
         env:
           OPENAI_API_KEY: cassette-replay
