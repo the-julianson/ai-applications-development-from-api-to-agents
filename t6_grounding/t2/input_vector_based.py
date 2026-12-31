@@ -29,6 +29,79 @@ USER_PROMPT = """## RAG CONTEXT:
 {query}"""
 
 
+class TokenTracker:
+    def __init__(self):
+        self.embedding_tokens = 0
+        self.generation_tokens = 0
+        self.embedding_calls = []
+        self.generation_calls = []
+
+    def add_embedding_tokens(self, tokens: int):
+        self.embedding_tokens += tokens
+        self.embedding_calls.append(tokens)
+
+    def add_generation_tokens(self, tokens: int):
+        self.generation_tokens += tokens
+        self.generation_calls.append(tokens)
+
+    def reset_query(self):
+        self.generation_tokens = 0
+        self.generation_calls = []
+
+    def get_summary(self) -> dict:
+        return {
+            "embedding_tokens": self.embedding_tokens,
+            "generation_tokens": self.generation_tokens,
+            "total_tokens": self.embedding_tokens + self.generation_tokens,
+            "embedding_call_count": len(self.embedding_calls),
+            "generation_call_count": len(self.generation_calls),
+            "embedding_calls": self.embedding_calls,
+            "generation_calls": self.generation_calls,
+        }
+
+
+token_tracker = TokenTracker()
+
+
+class TrackingEmbeddings(OpenAIEmbeddings):
+    def _record_usage(self, response) -> None:
+        tokens = response.usage.total_tokens if response.usage else 0
+        token_tracker.add_embedding_tokens(tokens)
+        print(f"Embedding tokens used: {tokens}")
+
+    def _embed_texts(self, texts: list[str]) -> list[list[float]]:
+        kwargs = {"input": texts, "model": self.model}
+        if self.dimensions is not None:
+            kwargs["dimensions"] = self.dimensions
+        response = self.client.create(**kwargs)
+        self._record_usage(response)
+        return [item.embedding for item in response.data]
+
+    async def _aembed_texts(self, texts: list[str]) -> list[list[float]]:
+        kwargs = {"input": texts, "model": self.model}
+        if self.dimensions is not None:
+            kwargs["dimensions"] = self.dimensions
+        response = await self.async_client.create(**kwargs)
+        self._record_usage(response)
+        return [item.embedding for item in response.data]
+
+    def embed_documents(
+        self, texts: list[str], chunk_size: int | None = None, **kwargs: Any
+    ) -> list[list[float]]:
+        return self._embed_texts(texts)
+
+    async def aembed_documents(
+        self, texts: list[str], chunk_size: int | None = None, **kwargs: Any
+    ) -> list[list[float]]:
+        return await self._aembed_texts(texts)
+
+    def embed_query(self, text: str) -> list[float]:
+        return self._embed_texts([text])[0]
+
+    async def aembed_query(self, text: str) -> list[float]:
+        return (await self._aembed_texts([text]))[0]
+
+
 def format_user_document(user: dict[str, Any]) -> str:
     context_str = "User:\n"
     for key, value in user.items():
@@ -127,17 +200,26 @@ class UserRAG:
             reasoning_effort="none",
             messages=messages,
         )
+        total_tokens = response.usage.total_tokens if response.usage else 0
+        token_tracker.add_generation_tokens(total_tokens)
+        print(f"Generation tokens used: {total_tokens}")
         return response.choices[0].message.content or ""
 
 
 async def main():
-    embeddings = OpenAIEmbeddings(
+    embeddings = TrackingEmbeddings(
         model=OPENAI_EMBEDDINGS_MODEL,
         api_key=OPENAI_API_KEY,
         dimensions=384,
     )
 
     async with UserRAG(embeddings) as rag:
+        startup = token_tracker.get_summary()
+        print(
+            "Startup embedding tokens: "
+            f"{startup['embedding_tokens']} "
+            f"across {startup['embedding_call_count']} calls"
+        )
         print("Query samples:")
         print(" - I need user emails that filled with hiking and psychology")
         print(" - Who is John?")
@@ -146,10 +228,25 @@ async def main():
             if user_question.lower() in ["quit", "exit"]:
                 break
 
+            token_tracker.reset_query()
+            query_embedding_before = token_tracker.embedding_tokens
+
             context = await rag.retrieve_context(user_question)
             augmented_prompt = rag.augment_prompt(user_question, context)
             answer = rag.generate_answer(augmented_prompt)
             print(answer)
+
+            summary = token_tracker.get_summary()
+            query_embedding_tokens = (
+                summary["embedding_tokens"] - query_embedding_before
+            )
+            print("\n=== Performance ===")
+            print(f"Query embedding tokens: {query_embedding_tokens}")
+            print(f"Generation tokens: {summary['generation_tokens']}")
+            print(
+                "Total tokens this query: "
+                f"{query_embedding_tokens + summary['generation_tokens']}"
+            )
 
 
 if __name__ == "__main__":
