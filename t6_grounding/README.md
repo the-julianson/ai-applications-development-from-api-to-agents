@@ -80,7 +80,7 @@ Open [t3/in_out_grounding.py](t3/in_out_grounding.py) and explore how it works:
 
 ## Tests
 
-The t1 tests live in [`tests/`](tests/). They use fakes for the user service and the model, so a normal run does not call OpenAI or spend tokens. One test is marked `live`. It sends a tiny prompt to the real API and stays skipped unless you ask for it.
+The t1, t2, and t3 tests live in [`tests/`](tests/). They use fakes for the user service and the model, so a normal run does not call OpenAI or spend tokens. Tests marked `live` call the real API and stay skipped unless you ask for them.
 
 From the repository root, with the virtual environment active:
 

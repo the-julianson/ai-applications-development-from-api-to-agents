@@ -5,6 +5,7 @@ import pytest
 from t6_grounding.t1 import no_grounding
 from t6_grounding.t2 import input_api_based
 from t6_grounding.t2 import input_vector_based
+from t6_grounding.t3 import in_out_grounding
 
 
 def pytest_addoption(parser):
@@ -30,6 +31,10 @@ def reset_token_tracker():
     input_vector_based.token_tracker.generation_tokens = 0
     input_vector_based.token_tracker.embedding_calls = []
     input_vector_based.token_tracker.generation_calls = []
+    in_out_grounding.token_tracker.embedding_tokens = 0
+    in_out_grounding.token_tracker.generation_tokens = 0
+    in_out_grounding.token_tracker.embedding_calls = []
+    in_out_grounding.token_tracker.generation_calls = []
 
 
 def pytest_collection_modifyitems(config, items):
